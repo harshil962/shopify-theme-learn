@@ -4,253 +4,77 @@
       {% if settings.logo != blank %}
         {{ settings.logo | image_url: width: 600 | image_tag: class: 'header-section__logo', widths: '100, 150, 200, 300, 450, 600', alt: shop.name }}
       {% else %}
-        {{ shop.name | escape }}
+        <span class="header-section__wordmark">{{ shop.name | escape }}</span>
       {% endif %}
     </a>
-
     <nav class="primary-navigation" aria-label="Main navigation">
-      <ul class="header-section__menu">
-        <li><a class="header-section__link" href="/pages/about-us">About Us</a></li>
-        <li><a class="header-section__link" href="/pages/contact-us">Contact Us</a></li>
-        <li><a class="header-section__link" href="/collections/all">Catalog</a></li>
-      </ul>
+      {% if section.settings.menu != blank %}
+        <ul class="header-section__menu" role="list">
+          {% for link in section.settings.menu.links %}
+            <li><a class="header-section__link{% if link.active %} is-active{% endif %}" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
     </nav>
-
-    <details class="header-section__search">
-      <summary class="header-section__search-toggle" aria-label="Open search">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="10.8" cy="10.8" r="6.8"></circle>
-          <path d="m16 16 5 5"></path>
-        </svg>
-        <span>Search</span>
-      </summary>
-      <form class="header-section__search-panel" action="{{ routes.search_url }}" method="get" role="search">
-        <label class="visually-hidden" for="HeaderSearchInput">Search products</label>
-        <input id="HeaderSearchInput" class="header-section__search-input" type="search" name="q" placeholder="Search products..." autocomplete="off">
-        <button class="header-section__search-submit" type="submit" aria-label="Submit search">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="10.8" cy="10.8" r="6.8"></circle>
-            <path d="m16 16 5 5"></path>
-          </svg>
-        </button>
-      </form>
-    </details>
+    <div class="header-section__actions">
+      {% if section.settings.show_search %}
+        <details class="header-section__search">
+          <summary class="header-section__icon-button header-section__search-toggle" aria-label="Open search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span class="header-section__action-label">Search</span>
+          </summary>
+          <form class="header-section__search-panel" action="{{ routes.search_url }}" method="get" role="search">
+            <label class="visually-hidden" for="HeaderSearchInput">Search products</label>
+            <input id="HeaderSearchInput" class="header-section__search-input" type="search" name="q" placeholder="Search products..." autocomplete="off">
+            <button class="header-section__search-submit" type="submit" aria-label="Submit search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+          </form>
+        </details>
+      {% endif %}
+      {% if section.settings.show_cart %}
+        <a class="header-section__icon-button header-section__cart" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} items">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 4.5h2l1.8 10.1a2 2 0 0 0 2 1.7h8.2a2 2 0 0 0 1.9-1.5L21 8H6.1"></path><circle cx="9.8" cy="19.2" r="1"></circle><circle cx="18" cy="19.2" r="1"></circle></svg>
+          <span class="header-section__action-label">Cart</span>
+          {% if cart.item_count > 0 %}<span class="header-section__cart-count">{{ cart.item_count }}</span>{% endif %}
+        </a>
+      {% endif %}
+    </div>
   </div>
 </div>
 
 {% style %}
-  .header-section__width {
-    position: relative;
-    z-index: 10;
-    width: 100%;
-    border-bottom: 1px solid var(--color-border, #e9e4da);
-    background: var(--color-background, #fff);
-  }
-
-  .header-section {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    min-height: 5.25rem;
-    align-items: center;
-    gap: clamp(1rem, 2.5vw, 2.5rem);
-  }
-
-  .header-section__brand {
-    justify-self: start;
-    color: var(--color-primary, #17212b);
-    font-family: var(--heading-font);
-    font-size: clamp(1.15rem, 2vw, 1.55rem);
-    font-weight: 700;
-    letter-spacing: 0.055em;
-    line-height: 1.1;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .header-section__logo {
-    display: block;
-    width: min(var(--logo-width, 150px), 100%);
-    max-height: 4.25rem;
-    object-fit: contain;
-  }
-
-  .header-section__brand:focus-visible,
-  .header-section__link:focus-visible,
-  .header-section__search-toggle:focus-visible,
-  .header-section__search-submit:focus-visible {
-    outline: 2px solid var(--color-accent, #9a7843);
-    outline-offset: 4px;
-  }
-
-  .header-section__menu {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(1rem, 2.5vw, 2.25rem);
-  }
-
-  .header-section__link {
-    position: relative;
-    display: inline-flex;
-    min-height: 2.9rem;
-    align-items: center;
-    color: var(--color-text, #35404a);
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: 0.025em;
-    white-space: nowrap;
-    transition: color 160ms ease;
-  }
-
-  .header-section__link::after {
-    position: absolute;
-    right: 0;
-    bottom: 0.45rem;
-    left: 0;
-    height: 1px;
-    background: var(--color-accent, #b99a62);
-    content: '';
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 160ms ease;
-  }
-
-  .header-section__link:hover,
-  .header-section__link:focus-visible { color: var(--color-accent, #9a7843); }
-
-  .header-section__link:hover::after,
-  .header-section__link:focus-visible::after { transform: scaleX(1); }
-
-  .header-section__search { position: relative; justify-self: end; }
-
-  .header-section__search-toggle {
-    display: inline-flex;
-    min-width: 6.25rem;
-    min-height: 2.7rem;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    padding: 0.55rem 0.9rem;
-    border: 1px solid var(--color-border, #d8d0c2);
-    border-radius: 999px;
-    background: var(--color-background, #fff);
-    color: var(--color-primary, #17212b);
-    cursor: pointer;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.025em;
-    list-style: none;
-    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-  }
-
-  .header-section__search-toggle::-webkit-details-marker { display: none; }
-  .header-section__search-toggle::marker { content: ''; }
-
-  .header-section__search-toggle:hover,
-  .header-section__search[open] .header-section__search-toggle {
-    border-color: var(--color-primary, #17212b);
-    background: var(--color-primary, #17212b);
-    color: #fff;
-  }
-
-  .header-section__search-toggle svg,
-  .header-section__search-submit svg {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
-  }
-
-  .header-section__search-panel {
-    position: absolute;
-    top: calc(100% + 0.75rem);
-    right: 0;
-    z-index: 20;
-    display: flex;
-    width: min(21rem, calc(100vw - 2rem));
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.55rem;
-    border: 1px solid var(--color-border, #e9e4da);
-    border-radius: 0.85rem;
-    background: var(--color-background, #fff);
-    box-shadow: 0 14px 36px rgb(23 33 43 / 14%);
-  }
-
-  .header-section__search-input {
-    width: 100%;
-    min-width: 0;
-    min-height: 2.5rem;
-    padding: 0.55rem 0.7rem;
-    border: 0;
-    border-radius: 0.45rem;
-    background: var(--input-background, #f8f7f4);
-    color: var(--color-text, #17212b);
-    font: inherit;
-    font-size: 0.875rem;
-  }
-
-  .header-section__search-input:focus { outline: 2px solid var(--color-accent, #b99a62); outline-offset: 1px; }
-
-  .header-section__search-submit {
-    display: grid;
-    width: 2.5rem;
-    height: 2.5rem;
-    flex: 0 0 2.5rem;
-    place-items: center;
-    border: 0;
-    border-radius: 0.5rem;
-    background: var(--button-background, var(--color-primary));
-    color: var(--button-text, #fff);
-    cursor: pointer;
-  }
-
-  .header-section__search-submit:hover { background: var(--color-accent, #9a7843); }
-
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    clip-path: inset(50%);
-  }
-
-  @media screen and (max-width: 900px) {
-    .header-section { grid-template-columns: 1fr auto; gap: 0.75rem 1rem; padding-block: 0.9rem 0.75rem; }
-    .header-section__brand { grid-column: 1; grid-row: 1; }
-    .header-section__search { grid-column: 2; grid-row: 1; }
-    .header-section .primary-navigation { grid-column: 1 / -1; grid-row: 2; width: 100%; overflow-x: auto; scrollbar-width: none; }
-    .header-section .primary-navigation::-webkit-scrollbar { display: none; }
-    .header-section__menu { width: max-content; min-width: 100%; justify-content: center; gap: clamp(1.25rem, 5vw, 2.5rem); }
-    .header-section__link { min-height: 2.5rem; font-size: 0.84rem; }
-    .header-section__link::after { bottom: 0.2rem; }
-  }
-
-  @media screen and (max-width: 480px) {
-    .header-section { padding-block: 0.75rem 0.65rem; }
-    .header-section__brand { font-size: 1.08rem; letter-spacing: 0.035em; }
-    .header-section__search-toggle { min-width: 2.7rem; width: 2.7rem; min-height: 2.7rem; padding: 0; font-size: 0; }
-    .header-section__search-toggle svg { width: 1.1rem; height: 1.1rem; }
-    .header-section__menu { justify-content: space-between; gap: 1rem; }
-    .header-section__link { font-size: 0.78rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .header-section__link,
-    .header-section__link::after,
-    .header-section__search-toggle { transition: none; }
-  }
+.header-section__width{position:relative;z-index:20;width:100%;border-bottom:1px solid var(--color-border,#e9e4da);background:var(--color-background,#fff)}
+.header-section{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr);min-height:5.6rem;align-items:center;gap:clamp(1rem,2.5vw,2.75rem)}
+.header-section__brand{justify-self:start;color:var(--color-primary,#17212b);text-decoration:none;white-space:nowrap}
+.header-section__wordmark{display:inline-block;font-family:var(--heading-font,inherit);font-size:clamp(1.2rem,2vw,1.65rem);font-weight:700;letter-spacing:.075em;line-height:1.1;text-transform:uppercase}
+.header-section__logo{display:block;width:min(var(--logo-width,150px),100%);max-height:4rem;object-fit:contain}
+.header-section__menu{display:flex;align-items:center;justify-content:center;gap:clamp(1.1rem,2.35vw,2.35rem);margin:0;padding:0;list-style:none}
+.header-section__link{position:relative;display:inline-flex;min-height:5.6rem;align-items:center;color:var(--color-text,#35404a);font-size:.78rem;font-weight:600;letter-spacing:.095em;text-decoration:none;text-transform:uppercase;white-space:nowrap;transition:color 180ms ease}
+.header-section__link:after{position:absolute;right:0;bottom:1.55rem;left:0;height:1px;background:var(--color-accent,#b99a62);content:"";transform:scaleX(0);transform-origin:center;transition:transform 180ms ease}
+.header-section__link:hover,.header-section__link.is-active{color:var(--color-accent,#9a7843)}
+.header-section__link:hover:after,.header-section__link.is-active:after{transform:scaleX(1)}
+.header-section__actions{display:flex;align-items:center;justify-self:end;gap:.65rem}
+.header-section__icon-button{position:relative;display:inline-flex;min-width:2.8rem;min-height:2.8rem;align-items:center;justify-content:center;gap:.45rem;padding:.55rem .7rem;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--color-primary,#17212b);cursor:pointer;font:inherit;font-size:.78rem;font-weight:600;letter-spacing:.035em;text-decoration:none;list-style:none;transition:border-color 180ms ease,background-color 180ms ease,color 180ms ease}
+.header-section__icon-button:hover,.header-section__search[open] .header-section__search-toggle{border-color:var(--color-border,#e9e4da);background:var(--input-background,#f8f7f4)}
+.header-section__icon-button svg,.header-section__search-submit svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55}
+.header-section__search{position:relative}.header-section__search-toggle::-webkit-details-marker{display:none}.header-section__search-toggle::marker{content:""}
+.header-section__search-panel{position:absolute;top:calc(100% + .75rem);right:0;z-index:30;display:flex;width:min(22rem,calc(100vw - 2rem));align-items:center;gap:.5rem;padding:.6rem;border:1px solid var(--color-border,#e9e4da);border-radius:.75rem;background:var(--color-background,#fff);box-shadow:0 16px 42px rgb(23 33 43 / 13%)}
+.header-section__search-input{width:100%;min-width:0;min-height:2.6rem;padding:.55rem .75rem;border:0;border-radius:.45rem;background:var(--input-background,#f8f7f4);color:var(--color-text,#17212b);font:inherit;font-size:.875rem}
+.header-section__search-submit{display:grid;width:2.6rem;height:2.6rem;flex:0 0 2.6rem;place-items:center;border:0;border-radius:.5rem;background:var(--button-background,#17212b);color:var(--button-text,#fff);cursor:pointer}
+.header-section__cart-count{display:inline-grid;min-width:1.15rem;height:1.15rem;place-items:center;border-radius:50%;background:var(--color-accent,#b99a62);color:#fff;font-size:.65rem;line-height:1}
+.header-section__brand:focus-visible,.header-section__link:focus-visible,.header-section__icon-button:focus-visible,.header-section__search-submit:focus-visible{outline:2px solid var(--color-accent,#9a7843);outline-offset:3px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+@media(max-width:900px){.header-section{grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;padding-block:.75rem .15rem}.header-section__brand{grid-column:1;grid-row:1}.header-section__actions{grid-column:2;grid-row:1}.header-section .primary-navigation{grid-column:1/-1;grid-row:2;width:100%;overflow-x:auto;scrollbar-width:none}.header-section .primary-navigation::-webkit-scrollbar{display:none}.header-section__menu{width:max-content;min-width:100%;justify-content:center;gap:clamp(1.25rem,5vw,2.5rem)}.header-section__link{min-height:2.8rem;font-size:.72rem}.header-section__link:after{bottom:.35rem}}
+@media(max-width:480px){.header-section{padding-top:.65rem}.header-section__wordmark{font-size:1.08rem;letter-spacing:.055em}.header-section__logo{max-width:145px;max-height:3rem}.header-section__actions{gap:.1rem}.header-section__icon-button{min-width:2.5rem;min-height:2.5rem;padding:.45rem}.header-section__action-label{display:none}.header-section__menu{justify-content:flex-start;gap:1.6rem}.header-section__link{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.header-section__link,.header-section__link:after,.header-section__icon-button{transition:none}}
 {% endstyle %}
 
 {% schema %}
 {
   "name": "Header",
   "tag": "section",
-  "settings": []
+  "settings": [
+    {"type":"link_list","id":"menu","label":"Navigation menu","default":"main-menu"},
+    {"type":"checkbox","id":"show_search","label":"Show search","default":true},
+    {"type":"checkbox","id":"show_cart","label":"Show cart","default":true}
+  ]
 }
 {% endschema %}
