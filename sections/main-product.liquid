@@ -25,7 +25,7 @@
           >
             {% if media.media_type == 'image' %}
               {{
-                media
+                media.preview_image
                 | image_url: width: 1600
                 | image_tag:
                   widths: '360, 540, 720, 900, 1200, 1600',
@@ -181,12 +181,25 @@
         </div>
       {% endif %}
 
-      {% assign size_guide = product.metafields.custom.size_guide %}
+      {% assign size_guide = product.metafields.custom.size_guide.value %}
       {% if size_guide != blank %}
         <details class="product-page__accordion">
-          <summary>Size guide</summary>
-          <div class="product-page__accordion-content">{{ size_guide | metafield_tag }}</div>
+          <summary>{{ size_guide.title.value | default: 'Size guide' | escape }}</summary>
+          <div class="product-page__accordion-content">{{ size_guide.content | metafield_tag }}</div>
         </details>
+      {% endif %}
+
+      {% assign product_faqs = product.metafields.custom.product_faqs.value %}
+      {% if product_faqs != blank %}
+        <div class="product-page__faqs">
+          <h2>Frequently asked questions</h2>
+          {% for faq in product_faqs %}
+            <details class="product-page__accordion">
+              <summary>{{ faq.question.value | escape }}</summary>
+              <div class="product-page__accordion-content">{{ faq.answer | metafield_tag }}</div>
+            </details>
+          {% endfor %}
+        </div>
       {% endif %}
     </div>
   </div>
