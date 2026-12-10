@@ -1,0 +1,93 @@
+{% comment %}
+  Homepage contact form. Uses Shopify's native contact form so submissions
+  are delivered to the store's configured customer email.
+{% endcomment %}
+<section class="home-contact color-{{ section.settings.color_scheme }}">
+  <div class="home-contact__inner page-width">
+    <div class="home-contact__intro">
+      {% if section.settings.eyebrow != blank %}
+        <p class="home-contact__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <h2 class="home-contact__heading">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.description != blank %}
+        <div class="home-contact__description">{{ section.settings.description }}</div>
+      {% endif %}
+      {% if section.settings.show_email and shop.email != blank %}
+        <a class="home-contact__email" href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a>
+      {% endif %}
+    </div>
+
+    <div class="home-contact__form-wrap">
+      {% form 'contact', id: 'HomepageContactForm', class: 'home-contact__form' %}
+        {% if form.posted_successfully? %}
+          <p class="home-contact__success" role="status">{{ section.settings.success_message | escape }}</p>
+        {% endif %}
+        {{ form.errors | default_errors }}
+
+        <div class="home-contact__fields">
+          <div class="home-contact__field">
+            <label for="HomeContactName-{{ section.id }}">Name</label>
+            <input id="HomeContactName-{{ section.id }}" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}" placeholder="Your name">
+          </div>
+          <div class="home-contact__field">
+            <label for="HomeContactEmail-{{ section.id }}">Email <span aria-hidden="true">*</span></label>
+            <input id="HomeContactEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" autocorrect="off" autocapitalize="off" value="{{ form.email | escape }}" placeholder="you@example.com" required>
+          </div>
+          {% if section.settings.show_phone %}
+            <div class="home-contact__field">
+              <label for="HomeContactPhone-{{ section.id }}">Phone</label>
+              <input id="HomeContactPhone-{{ section.id }}" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}" placeholder="Your phone number">
+            </div>
+          {% endif %}
+          <div class="home-contact__field home-contact__field--message">
+            <label for="HomeContactBody-{{ section.id }}">Message <span aria-hidden="true">*</span></label>
+            <textarea id="HomeContactBody-{{ section.id }}" name="contact[body]" rows="5" placeholder="How can we help?" required>{{ form.body | escape }}</textarea>
+          </div>
+        </div>
+        <button class="home-contact__submit" type="submit">{{ section.settings.button_label | escape }}</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% style %}
+  .home-contact{padding:clamp(3.5rem,7vw,6.5rem) 0;background:var(--color-background,#f8f7f4);color:var(--color-text,#35404a)}
+  .home-contact__inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,7vw,7rem);align-items:start}
+  .home-contact__eyebrow{margin:0 0 .85rem;color:var(--color-accent,#9a7843);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .home-contact__heading{margin:0;color:var(--color-primary,#17212b);font-family:var(--heading-font,inherit);font-size:clamp(2rem,4vw,3.4rem);line-height:1.08}
+  .home-contact__description{margin-top:1rem;max-width:34rem;color:inherit;line-height:1.75;opacity:.8}
+  .home-contact__email{display:inline-block;margin-top:1.5rem;color:var(--color-primary,#17212b);font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
+  .home-contact__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+  .home-contact__field{display:flex;flex-direction:column;gap:.5rem}
+  .home-contact__field label{color:var(--color-primary,#17212b);font-size:.78rem;font-weight:650;letter-spacing:.035em}
+  .home-contact__field input,.home-contact__field textarea{width:100%;min-height:3.15rem;padding:.85rem 1rem;border:1px solid var(--color-border,#d9d5cd);border-radius:var(--input-radius,8px);background:var(--input-background,#fff);color:var(--input-text,#35404a);font:inherit;font-size:.9rem}
+  .home-contact__field textarea{min-height:8.5rem;resize:vertical}
+  .home-contact__field input:focus,.home-contact__field textarea:focus{border-color:var(--color-accent,#9a7843);outline:2px solid color-mix(in srgb,var(--color-accent,#9a7843) 20%,transparent);outline-offset:1px}
+  .home-contact__field--message{grid-column:1/-1}
+  .home-contact__submit{min-height:3.2rem;margin-top:1.2rem;padding:.85rem 2rem;border:1px solid var(--button-background,#17212b);border-radius:var(--button-radius,24px);background:var(--button-background,#17212b);color:var(--button-text,#fff);font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:opacity .2s ease,transform .2s ease}
+  .home-contact__submit:hover{opacity:.88;transform:translateY(-1px)}
+  .home-contact__success{margin:0 0 1rem;padding:1rem;border:1px solid #86a98c;border-radius:.5rem;background:#edf6ee;color:#24532c}
+  .home-contact__form .errors{margin:0 0 1rem;padding:1rem;border:1px solid #c66;border-radius:.5rem}
+  @media(max-width:749px){.home-contact__inner{grid-template-columns:1fr;gap:2rem}.home-contact__fields{grid-template-columns:1fr}.home-contact__field--message{grid-column:auto}.home-contact__submit{width:100%}}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Homepage contact form",
+  "tag": "section",
+  "class": "section-home-contact",
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"WE’RE HERE TO HELP"},
+    {"type":"text","id":"heading","label":"Heading","default":"Let’s talk"},
+    {"type":"richtext","id":"description","label":"Description","default":"<p>Have a question about an order or need help finding the right pair? Send us a message and our team will get back to you.</p>"},
+    {"type":"checkbox","id":"show_email","label":"Show store email","default":true},
+    {"type":"checkbox","id":"show_phone","label":"Show phone field","default":true},
+    {"type":"text","id":"button_label","label":"Button label","default":"Send message"},
+    {"type":"text","id":"success_message","label":"Success message","default":"Thank you for contacting us. We’ll be in touch soon."},
+    {"type":"color_scheme","id":"color_scheme","label":"Color scheme","default":"scheme-1"}
+  ],
+  "presets": [
+    {"name":"Homepage contact form"}
+  ]
+}
+{% endschema %}
