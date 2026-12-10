@@ -1,6 +1,7 @@
 {%- liquid
   assign featured_collection = section.settings.collection
   assign product_limit = section.settings.products_to_show
+  assign available_products = featured_collection.products | where: 'available', true
 -%}
 
 {% if featured_collection != blank and featured_collection.products_count > 0 %}
@@ -23,7 +24,8 @@
       </div>
 
       <div class="featured-products__grid">
-        {% for product in featured_collection.products limit: product_limit %}
+        {% if available_products != blank %}
+          {% for product in available_products limit: product_limit %}
           <article class="featured-product-card">
             <a class="featured-product-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
               {% if product.featured_image != blank %}
@@ -61,7 +63,10 @@
               </div>
             </div>
           </article>
-        {% endfor %}
+          {% endfor %}
+        {% else %}
+          <p class="featured-products__empty">There are no in-stock products in this collection right now. Please check back soon.</p>
+        {% endif %}
       </div>
     </div>
   </section>
