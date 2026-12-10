@@ -11,7 +11,6 @@
   "sections": {
     "hero_banner_wpAVab": {
       "type": "hero-banner",
-      "name": "Hero banner",
       "settings": {
         "banner": "shopify://shop_images/theme_cover_image.jpg",
         "eyebrow": "THE METRO EDIT",
@@ -30,7 +29,7 @@
     "collection_details": {
       "type": "collection-details",
       "settings": {
-        "collection": "summer-collection",
+        "collection": "all",
         "eyebrow": "CURATED FOR YOU",
         "heading": "A collection worth exploring"
       }
@@ -38,7 +37,7 @@
     "featured_products": {
       "type": "featured-products",
       "settings": {
-        "collection": "summer-collection",
+        "collection": "all",
         "eyebrow": "THE LATEST EDIT",
         "heading": "Explore the collection",
         "products_to_show": 4
