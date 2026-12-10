@@ -4,18 +4,36 @@
  *
  * This file may be updated by the Shopify admin theme editor
  * or related systems. Please exercise caution as any changes
- * made here may be overwritten.
+ * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
 {
   "name": "Header group",
   "type": "header",
   "sections": {
-    "announcementbar": {"type":"announcementbar","settings":{}},
+    "announcementbar": {
+      "type": "announcementbar",
+      "settings": {
+        "message": "Discover the latest styles at Metro Shoes",
+        "link": "",
+        "link_label": "Shop now",
+        "sale_start_date": "01-01-2027",
+        "sale_start_time": "16:30",
+        "countdown_label": "SALE STARTS IN",
+        "sale_live_message": "SALE IS LIVE NOW!"
+      }
+    },
     "main": {
-      "type":"header-section",
-      "settings":{"menu":"main-menu","show_search":true,"show_cart":true}
+      "type": "header-section",
+      "settings": {
+        "menu": "main-menu",
+        "show_search": true,
+        "show_cart": true
+      }
     }
   },
-  "order":["announcementbar","main"]
+  "order": [
+    "announcementbar",
+    "main"
+  ]
 }
