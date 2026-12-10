@@ -17,8 +17,8 @@
         "message": "Discover the latest styles at Metro Shoes",
         "link": "",
         "link_label": "Shop now",
-        "sale_start_date": "01-01-2027",
-        "sale_start_time": "16:30",
+        "sale_start_date": "2027-01-01",
+        "sale_start_time": "4:00",
         "countdown_label": "SALE STARTS IN",
         "sale_live_message": "SALE IS LIVE NOW!"
       }
