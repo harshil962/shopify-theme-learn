@@ -9,45 +9,40 @@
  */
 {
   "sections": {
-    "hero_banner_wpAVab": {
+    "metro_hero": {
       "type": "hero-banner",
       "settings": {
         "banner": "shopify://shop_images/theme_cover_image.jpg",
-        "eyebrow": "THE METRO EDIT",
-        "heading_text": "Discover your next favourite style",
-        "description_text": "Explore thoughtfully selected styles for every day and every occasion.",
-        "primary_label": "Shop the collection",
-        "primary_link": "/collections/summer-collection",
-        "secondary_label": "Browse all products",
+        "eyebrow": "METRO SHOES",
+        "heading_text": "Find your style. Make it yours.",
+        "description_text": "Explore a considered collection of everyday essentials and standout styles, selected to help you look and feel your best.",
+        "primary_label": "Shop all styles",
+        "primary_link": "/collections/all",
+        "secondary_label": "",
         "secondary_link": "/collections/all"
       }
     },
-    "store_benefits": {
-      "type": "store-benefits",
-      "settings": {}
-    },
-    "collection_details": {
-      "type": "collection-details",
+    "shop_by_category": {
+      "type": "shop-by-category",
       "settings": {
-        "collection": "all",
-        "eyebrow": "CURATED FOR YOU",
-        "heading": "A collection worth exploring"
+        "eyebrow": "EXPLORE THE STORE",
+        "heading": "Shop by collection",
+        "description": "Browse the collections and discover something you'll love."
       }
     },
     "featured_products": {
       "type": "featured-products",
       "settings": {
         "collection": "all",
-        "eyebrow": "THE LATEST EDIT",
-        "heading": "Explore the collection",
-        "products_to_show": 4
+        "eyebrow": "THE METRO EDIT",
+        "heading": "Explore our collection",
+        "products_to_show": 8
       }
     }
   },
   "order": [
-    "hero_banner_wpAVab",
-    "store_benefits",
-    "collection_details",
+    "metro_hero",
+    "shop_by_category",
     "featured_products"
   ]
 }
