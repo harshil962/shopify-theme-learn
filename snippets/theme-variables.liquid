@@ -1,16 +1,29 @@
 {% style %}
-  {{ settings.body_font | font_face: font_display:"swap" }}
-  {{ settings.heading_font | font_face: font_display:"swap" }}
-    :root {
-      --page-width: {{ settings.page_width | divided_by: 16.0 }}rem;
-      --page-padding-mobile: {{ settings.page_padding_mobile }}px;
-      --page-padding-desktop: {{ settings.page_padding_desktop }}px;
-      --body-font:{{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
-      --body-font-style:{{ settings.body_font.style  }};
-      --body-font-weight:{{settings.body_font.weight}};
-      --heading-font:{{ settings.heading_font.family  }}, {{ settings.heading_font.fallback_families }};
-      --heading-font-style:{{ settings.heading_font.style  }};
-      --heading-font-weight:{{settings.heading_font.weight}};
-      --font-size-base:1rem;
-    }
+  {{ settings.body_font | font_face: font_display: "swap" }}
+  {{ settings.heading_font | font_face: font_display: "swap" }}
+
+  :root {
+    --page-width: {{ settings.page_width | divided_by: 16.0 }}rem;
+    --page-padding-mobile: {{ settings.page_padding_mobile }}px;
+    --page-padding-desktop: {{ settings.page_padding_desktop }}px;
+    --body-font: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
+    --body-font-style: {{ settings.body_font.style }};
+    --body-font-weight: {{ settings.body_font.weight }};
+    --heading-font: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+    --heading-font-style: {{ settings.heading_font.style }};
+    --heading-font-weight: {{ settings.heading_font.weight }};
+    --font-size-base: {{ settings.font_size_base }}px;
+
+    --color-background: {{ settings.color_background }};
+    --color-text: {{ settings.color_text }};
+    --color-heading: {{ settings.color_heading }};
+    --color-primary: {{ settings.color_primary }};
+    --color-accent: {{ settings.color_accent }};
+    --color-border: {{ settings.color_border }};
+    --color-announcement-background: {{ settings.color_announcement_background }};
+    --color-announcement-text: {{ settings.color_announcement_text }};
+
+    --button-radius: {{ settings.button_radius }}px;
+    --button-text-transform: {% if settings.button_uppercase %}uppercase{% else %}none{% endif %};
+  }
 {% endstyle %}
