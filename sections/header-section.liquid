@@ -1,7 +1,11 @@
 <div class="header-section__width">
   <div class="header-section page-width">
     <a class="header-section__brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
-      {{ shop.name | escape }}
+      {% if settings.logo != blank %}
+        {{ settings.logo | image_url: width: 600 | image_tag: class: 'header-section__logo', widths: '100, 150, 200, 300, 450, 600', alt: shop.name }}
+      {% else %}
+        {{ shop.name | escape }}
+      {% endif %}
     </a>
 
     <nav class="primary-navigation" aria-label="Main navigation">
@@ -63,6 +67,13 @@
     white-space: nowrap;
   }
 
+  .header-section__logo {
+    display: block;
+    width: min(var(--logo-width, 150px), 100%);
+    max-height: 4.25rem;
+    object-fit: contain;
+  }
+
   .header-section__brand:focus-visible,
   .header-section__link:focus-visible,
   .header-section__search-toggle:focus-visible,
@@ -105,19 +116,12 @@
   }
 
   .header-section__link:hover,
-  .header-section__link:focus-visible {
-    color: var(--color-accent, #9a7843);
-  }
+  .header-section__link:focus-visible { color: var(--color-accent, #9a7843); }
 
   .header-section__link:hover::after,
-  .header-section__link:focus-visible::after {
-    transform: scaleX(1);
-  }
+  .header-section__link:focus-visible::after { transform: scaleX(1); }
 
-  .header-section__search {
-    position: relative;
-    justify-self: end;
-  }
+  .header-section__search { position: relative; justify-self: end; }
 
   .header-section__search-toggle {
     display: inline-flex;
@@ -183,16 +187,13 @@
     padding: 0.55rem 0.7rem;
     border: 0;
     border-radius: 0.45rem;
-    background: #f8f7f4;
+    background: var(--input-background, #f8f7f4);
     color: var(--color-text, #17212b);
     font: inherit;
     font-size: 0.875rem;
   }
 
-  .header-section__search-input:focus {
-    outline: 2px solid var(--color-accent, #b99a62);
-    outline-offset: 1px;
-  }
+  .header-section__search-input:focus { outline: 2px solid var(--color-accent, #b99a62); outline-offset: 1px; }
 
   .header-section__search-submit {
     display: grid;
@@ -202,14 +203,12 @@
     place-items: center;
     border: 0;
     border-radius: 0.5rem;
-    background: var(--color-primary, #17212b);
-    color: #fff;
+    background: var(--button-background, var(--color-primary));
+    color: var(--button-text, #fff);
     cursor: pointer;
   }
 
-  .header-section__search-submit:hover {
-    background: var(--color-accent, #9a7843);
-  }
+  .header-section__search-submit:hover { background: var(--color-accent, #9a7843); }
 
   .visually-hidden {
     position: absolute;
@@ -222,52 +221,20 @@
   }
 
   @media screen and (max-width: 900px) {
-    .header-section {
-      grid-template-columns: 1fr auto;
-      gap: 0.75rem 1rem;
-      padding-block: 0.9rem 0.75rem;
-    }
-
+    .header-section { grid-template-columns: 1fr auto; gap: 0.75rem 1rem; padding-block: 0.9rem 0.75rem; }
     .header-section__brand { grid-column: 1; grid-row: 1; }
     .header-section__search { grid-column: 2; grid-row: 1; }
-
-    .header-section .primary-navigation {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
+    .header-section .primary-navigation { grid-column: 1 / -1; grid-row: 2; width: 100%; overflow-x: auto; scrollbar-width: none; }
     .header-section .primary-navigation::-webkit-scrollbar { display: none; }
-
-    .header-section__menu {
-      width: max-content;
-      min-width: 100%;
-      justify-content: center;
-      gap: clamp(1.25rem, 5vw, 2.5rem);
-    }
-
-    .header-section__link {
-      min-height: 2.5rem;
-      font-size: 0.84rem;
-    }
-
+    .header-section__menu { width: max-content; min-width: 100%; justify-content: center; gap: clamp(1.25rem, 5vw, 2.5rem); }
+    .header-section__link { min-height: 2.5rem; font-size: 0.84rem; }
     .header-section__link::after { bottom: 0.2rem; }
   }
 
   @media screen and (max-width: 480px) {
     .header-section { padding-block: 0.75rem 0.65rem; }
     .header-section__brand { font-size: 1.08rem; letter-spacing: 0.035em; }
-
-    .header-section__search-toggle {
-      min-width: 2.7rem;
-      width: 2.7rem;
-      min-height: 2.7rem;
-      padding: 0;
-      font-size: 0;
-    }
-
+    .header-section__search-toggle { min-width: 2.7rem; width: 2.7rem; min-height: 2.7rem; padding: 0; font-size: 0; }
     .header-section__search-toggle svg { width: 1.1rem; height: 1.1rem; }
     .header-section__menu { justify-content: space-between; gap: 1rem; }
     .header-section__link { font-size: 0.78rem; }
