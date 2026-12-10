@@ -1,255 +1,184 @@
-
-{% liquid
-  assign menu = section.settings.menu
-%}
-
-<div class="page-width header-section__width">
-  <div class="header-section">
-    <a class="header-section__brand" href="{{ routes.root_url }}">
+<div class="header-section__width">
+  <div class="header-section page-width">
+    <a class="header-section__brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
       {{ shop.name | escape }}
     </a>
-    <nav class="primary-navigation" aria-label="Primary navigation">
-      <ul class="menu header-section__menu">
-        {% for link in menu.links %}
-          {% if link.links != blank %}
-            <li class="header-section__item">
-              <details class="dropdown-list">
-                <summary class="header-section__trigger">
-                  <span>{{ link.title | escape }}</span>
-                  {% render 'icons', icon_name: 'chevron-down', icon_size: 16, icon_stroke: 1.8 %}
-                </summary>
-                <ul class="sub-menu header-section__submenu">
-                  {% for child in link.links %}
-                    {% if child.links != blank %}
-                      <li>
-                        <details class="dropdown-list-nested ">
-                          <summary class="header-section__trigger header-section__nested-trigger">
-                            <span>{{ child.title | escape }}</span>
-                            {% render 'icons', icon_name: 'chevron-right', icon_size: 16, icon_stroke: 1.8 %}
-                          </summary>
-                          <ul class="sub-menu sub-menu--flyout header-section__submenu">
-                            {% for grand_child in child.links %}
-                              <li>
-                                {{ grand_child.title | link_to: grand_child.url, class: 'header-section__link' }}
-                              </li>
-                            {% endfor %}
-                          </ul>
-                        </details>
-                      </li>
-                    {% else %}
-                      <li>
-                        {{ child.title | link_to: child.url, class: 'header-section__link' }}
-                      </li>
-                    {% endif %}
-                  {% endfor %}
-                </ul>
-              </details>
-            </li>
-          {% else %}
-            <li class="header-section__item">
-              {{ link.title | link_to: link.url, class: 'header-section__link header-section__link--top' }}
-            </li>
-          {% endif %}
-        {% endfor %}
+
+    <nav class="primary-navigation" aria-label="Main navigation">
+      <ul class="header-section__menu">
+        <li><a class="header-section__link" href="/pages/about-us">About Us</a></li>
+        <li><a class="header-section__link" href="/pages/contact-us">Contact Us</a></li>
+        <li><a class="header-section__link" href="/collections/all">Catalog</a></li>
       </ul>
     </nav>
+
+    <form class="header-section__search" action="{{ routes.search_url }}" method="get" role="search">
+      <button class="header-section__search-button" type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
+        <span>Search</span>
+      </button>
+    </form>
   </div>
 </div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const primaryNav = document.querySelector('.primary-navigation');
-
-    if (!primaryNav) return;
-
-    function closeAllDropdowns() {
-      const dropdowns = primaryNav.querySelectorAll('.dropdown-list[open], .dropdown-list-nested[open]');
-
-      dropdowns.forEach((dropdown) => {
-        dropdown.open = false;
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      closeAllDropdowns();
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!primaryNav.contains(e.target)) {
-        closeAllDropdowns();
-      }
-    });
-  });
-</script>
-
 {% style %}
   .header-section__width {
-    max-width: none;
-    padding-inline: clamp(1rem, 4vw, 4rem);
+    width: 100%;
     background: #fff;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e9e4da;
   }
 
   .header-section {
-    display: flex;
-    max-width: var(--page-width);
-    min-height: 5rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    min-height: 5.25rem;
     align-items: center;
-    justify-content: space-between;
     gap: 2rem;
-    margin-inline: auto;
   }
 
   .header-section__brand {
-    flex: 0 0 auto;
-    color: #172554;
+    justify-self: start;
+    color: #17212b;
     font-family: var(--heading-font);
-    font-size: 1.35rem;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
     font-weight: 700;
-    letter-spacing: -0.04em;
-  }
-
-  .header-section .primary-navigation {
-    align-self: stretch;
+    letter-spacing: 0.055em;
+    line-height: 1.1;
+    text-transform: uppercase;
   }
 
   .header-section__menu {
     display: flex;
-    height: 100%;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.25rem;
+    justify-content: center;
+    gap: clamp(1.1rem, 2.5vw, 2.25rem);
   }
 
-  .header-section__item,
-  .header-section .dropdown-list,
-  .header-section .dropdown-list-nested {
+  .header-section__link {
     position: relative;
-  }
-
-  .header-section__link,
-  .header-section__trigger {
-    display: flex;
+    display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-    padding: 0.65rem 0.9rem;
-    border-radius: 0.65rem;
-    color: #334155;
-    font-size: 0.9rem;
+    color: #35404a;
+    font-size: 0.875rem;
     font-weight: 600;
-    line-height: 1.25;
-    transition:
-      background-color 160ms ease,
-      color 160ms ease;
+    letter-spacing: 0.025em;
+    transition: color 160ms ease;
   }
 
-  .header-section__link--top,
-  .header-section__trigger {
-    white-space: nowrap;
-  }
-
-  .header-section__link:hover,
-  .header-section__trigger:hover,
-  .header-section__trigger:focus-visible,
-  .header-section details[open] > .header-section__trigger {
-    background: #eff6ff;
-    color: #1d4ed8;
-  }
-
-  .header-section__trigger svg {
-    flex: 0 0 auto;
+  .header-section__link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0.35rem;
+    left: 0;
+    height: 1px;
+    background: #b99a62;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
     transition: transform 160ms ease;
   }
 
-  .header-section details[open] > .header-section__trigger svg {
-    transform: rotate(180deg);
+  .header-section__link:hover,
+  .header-section__link:focus-visible {
+    color: #9a7843;
   }
 
-  .header-section .dropdown-list > .header-section__submenu,
-  .header-section .dropdown-list-nested > .header-section__submenu {
-    position: absolute;
-    z-index: 20;
-    top: calc(100% + 0.35rem);
-    left: 0;
-    min-width: 13rem;
-    padding: 0.4rem;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.85rem;
+  .header-section__link:hover::after,
+  .header-section__link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .header-section__search {
+    justify-self: end;
+  }
+
+  .header-section__search-button {
+    display: inline-flex;
+    min-height: 2.65rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid #d8d0c2;
+    border-radius: 999px;
     background: #fff;
-    box-shadow: 0 14px 35px rgb(15 23 42 / 12%);
+    color: #17212b;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
   }
 
-  .header-section__submenu .header-section__link,
-  .header-section__nested-trigger {
-    width: 100%;
-    min-height: 2.5rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+  .header-section__search-button:hover {
+    border-color: #17212b;
+    background: #17212b;
+    color: #fff;
   }
 
-  .header-section__submenu .header-section__link {
-    padding-inline: 0.75rem;
-  }
-
-  .header-section__submenu--flyout,
-  .header-section .sub-menu--flyout {
-    top: 0;
-    left: calc(100% + 0.3rem);
+  .header-section__search-button svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
   }
 
   @media screen and (max-width: 749px) {
     .header-section {
-      min-height: auto;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.25rem;
-      padding-block: 1rem 0.75rem;
+      grid-template-columns: 1fr auto;
+      gap: 0.65rem 1rem;
+      padding-block: 1rem 0.85rem;
     }
 
     .header-section__brand {
-      text-align: center;
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .header-section__search {
+      grid-column: 2;
+      grid-row: 1;
     }
 
     .header-section .primary-navigation {
-      align-self: auto;
+      grid-column: 1 / -1;
+      grid-row: 2;
     }
 
     .header-section__menu {
       justify-content: center;
-      gap: 0.15rem;
+      gap: clamp(1rem, 5vw, 1.75rem);
     }
 
-    .header-section__link--top,
-    .header-section__trigger {
-      padding-inline: 0.65rem;
-      font-size: 0.85rem;
+    .header-section__link {
+      min-height: 2.25rem;
+      font-size: 0.8rem;
     }
 
-    .header-section .dropdown-list > .header-section__submenu {
-      top: calc(100% + 0.25rem);
-      left: 50%;
-      transform: translateX(-50%);
+    .header-section__link::after {
+      bottom: 0.1rem;
     }
 
-    .header-section .dropdown-list-nested > .header-section__submenu {
-      position: static;
-      top: auto;
-      left: auto;
-      min-width: auto;
-      margin: 0 0.35rem 0.35rem;
-      transform: none;
-      box-shadow: none;
+    .header-section__search-button {
+      min-height: 2.4rem;
+      padding-inline: 0.8rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .header-section__link,
-    .header-section__trigger,
-    .header-section__trigger svg {
+    .header-section__link::after,
+    .header-section__search-button {
       transition: none;
     }
   }
@@ -259,13 +188,6 @@
 {
   "name": "Header",
   "tag": "section",
-  "settings": [
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "Select navigation menu",
-      "default": "main-menu"
-    }
-  ]
+  "settings": []
 }
 {% endschema %}
