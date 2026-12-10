@@ -1,0 +1,16 @@
+﻿# Shopify CLI local files
+.shopify/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Dependencies and logs
+node_modules/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
