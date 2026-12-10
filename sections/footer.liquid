@@ -25,6 +25,37 @@
         </nav>
       {% endif %}
     </div>
+
+    {% if localization.available_countries.size > 1 %}
+      <div class="footer-localization">
+        <h3 class="footer-localization__heading">Country / Region</h3>
+        {% form 'localization', id: 'FooterCountryForm', class: 'footer-localization__form' %}
+          <label class="visually-hidden" for="FooterCountrySelect">Select country or region</label>
+          <select
+            id="FooterCountrySelect"
+            name="country_code"
+            class="footer-localization__select"
+            aria-label="Country or region"
+            onchange="this.form.submit()"
+          >
+            {% for country in localization.available_countries %}
+              <option
+                value="{{ country.iso_code }}"
+                {% if country.iso_code == localization.country.iso_code %}selected{% endif %}
+              >
+                {{ country.name | escape }} ({{ country.currency.iso_code }})
+              </option>
+            {% endfor %}
+          </select>
+          <noscript>
+            <button type="submit" class="footer-localization__button">Update country</button>
+          </noscript>
+        {% endform %}
+        <p class="footer-localization__current">
+          Prices are shown in {{ localization.country.currency.iso_code }}.
+        </p>
+      </div>
+    {% endif %}
   </div>
 </div>
 
@@ -55,7 +86,8 @@
   }
 
   .footer-section .page-details h1,
-  .footer-contact h3 {
+  .footer-contact h3,
+  .footer-localization__heading {
     color: #fff;
     font-family: var(--heading-font);
     font-size: clamp(1.25rem, 2.5vw, 1.75rem);
@@ -74,7 +106,9 @@
     gap: 0.75rem;
   }
 
-  .footer-contact h3 {
+  .footer-contact h3,
+  .footer-localization__heading {
+    margin: 0;
     font-size: 1.125rem;
   }
 
@@ -102,10 +136,58 @@
     color: #fff;
   }
 
+  .footer-localization {
+    display: grid;
+    gap: 0.7rem;
+    min-width: min(100%, 220px);
+  }
+
+  .footer-localization__select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 2.5rem 0.7rem 0.9rem;
+    border: 1px solid rgb(226 232 240 / 28%);
+    border-radius: 6px;
+    background: #172338;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .footer-localization__select:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+  }
+
+  .footer-localization__select option {
+    background: #172338;
+    color: #fff;
+  }
+
+  .footer-localization__current {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.8rem;
+  }
+
+  .footer-localization__button {
+    margin-top: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgb(226 232 240 / 35%);
+    border-radius: 5px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+
   @media screen and (max-width: 749px) {
     .footer-section__inner {
       flex-direction: column;
       gap: 1.75rem;
+    }
+
+    .footer-localization {
+      width: 100%;
     }
   }
 
