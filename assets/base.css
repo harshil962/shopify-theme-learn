@@ -169,3 +169,11 @@ textarea {
 
 .main-cart--compact .main-cart__items { gap: 0.5rem; }
 .main-cart--compact .cart-item { padding: 0.75rem 1rem; }
+
+/* Keep the announcement bar and primary navigation together at the top. */
+.site-header-group {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
