@@ -1,7 +1,11 @@
 {%- liquid
+  assign selected_collections = section.settings.collections
+  if selected_collections == blank
+    assign selected_collections = collections
+  endif
   assign visible_collection_count = 0
-  for collection in collections
-    if collection.handle != 'all' and collection.products_count > 0
+  for collection in selected_collections limit: section.settings.collections_to_show
+    if collection != blank and collection.handle != 'all' and collection.products_count > 0
       assign visible_collection_count = visible_collection_count | plus: 1
     endif
   endfor
@@ -14,15 +18,17 @@
         {% if section.settings.eyebrow != blank %}
           <p class="shop-categories__eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {% endif %}
-        <h2 class="shop-categories__title">{{ section.settings.heading | escape }}</h2>
+        {% if section.settings.heading != blank %}
+          <h2 class="shop-categories__title">{{ section.settings.heading | escape }}</h2>
+        {% endif %}
         {% if section.settings.description != blank %}
           <p class="shop-categories__description">{{ section.settings.description | escape }}</p>
         {% endif %}
       </header>
 
       <div class="shop-categories__grid">
-        {% for collection in collections %}
-          {% if collection.handle != 'all' and collection.products_count > 0 %}
+        {% for collection in selected_collections limit: section.settings.collections_to_show %}
+          {% if collection != blank and collection.handle != 'all' and collection.products_count > 0 %}
             {%- liquid
               assign category_image = collection.image
               if category_image == blank
@@ -40,7 +46,7 @@
                       sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
                       loading: 'lazy',
                       class: 'shop-category-card__image',
-                      alt: collection.title
+                      alt: category_image.alt | default: collection.title
                   }}
                 {% else %}
                   {{ 'collection-1' | placeholder_svg_tag: 'shop-category-card__image shop-category-card__placeholder' }}
@@ -64,11 +70,7 @@
     background: #f7f6f3;
   }
 
-  .shop-categories__header {
-    margin-bottom: 2rem;
-    text-align: center;
-  }
-
+  .shop-categories__header { margin-bottom: 2rem; text-align: center; }
   .shop-categories__eyebrow {
     margin: 0 0 0.65rem;
     color: #9a7843;
@@ -76,7 +78,6 @@
     font-weight: 700;
     letter-spacing: 0.2em;
   }
-
   .shop-categories__title {
     margin: 0;
     color: #1d252b;
@@ -86,7 +87,6 @@
     letter-spacing: -0.04em;
     line-height: 1.1;
   }
-
   .shop-categories__description {
     max-width: 38rem;
     margin: 0.75rem auto 0;
@@ -94,26 +94,13 @@
     font-size: 0.95rem;
     line-height: 1.65;
   }
-
   .shop-categories__grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.15rem;
   }
-
-  .shop-category-card {
-    display: block;
-    min-width: 0;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .shop-category-card__media {
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    background: #e9e6e0;
-  }
-
+  .shop-category-card { display: block; min-width: 0; color: inherit; text-decoration: none; }
+  .shop-category-card__media { overflow: hidden; aspect-ratio: 4 / 5; background: #e9e6e0; }
   .shop-category-card__image {
     display: block;
     width: 100%;
@@ -121,15 +108,8 @@
     object-fit: cover;
     transition: transform 400ms ease;
   }
-
-  .shop-category-card:hover .shop-category-card__image {
-    transform: scale(1.045);
-  }
-
-  .shop-category-card__placeholder {
-    background: #e9e6e0;
-  }
-
+  .shop-category-card:hover .shop-category-card__image { transform: scale(1.045); }
+  .shop-category-card__placeholder { background: #e9e6e0; }
   .shop-category-card__label {
     display: flex;
     align-items: center;
@@ -137,40 +117,16 @@
     gap: 0.75rem;
     padding-top: 0.85rem;
   }
-
-  .shop-category-card__label h3 {
-    margin: 0;
-    color: #252d32;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  .shop-category-card__label span {
-    color: #9a7843;
-    font-size: 1.15rem;
-    transition: transform 180ms ease;
-  }
-
-  .shop-category-card:hover .shop-category-card__label span {
-    transform: translate(2px, -2px);
-  }
+  .shop-category-card__label h3 { margin: 0; color: #252d32; font-size: 0.95rem; font-weight: 600; }
+  .shop-category-card__label span { color: #9a7843; font-size: 1.15rem; transition: transform 180ms ease; }
+  .shop-category-card:hover .shop-category-card__label span { transform: translate(2px, -2px); }
 
   @media screen and (max-width: 749px) {
-    .shop-categories__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem 0.8rem;
-    }
-
-    .shop-category-card__label h3 {
-      font-size: 0.85rem;
-    }
+    .shop-categories__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.8rem; }
+    .shop-category-card__label h3 { font-size: 0.85rem; }
   }
-
   @media (prefers-reduced-motion: reduce) {
-    .shop-category-card__image,
-    .shop-category-card__label span {
-      transition: none;
-    }
+    .shop-category-card__image, .shop-category-card__label span { transition: none; }
   }
 {% endstyle %}
 
@@ -178,29 +134,14 @@
 {
   "name": "Shop by collection",
   "settings": [
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "EXPLORE THE STORE"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Shop by collection"
-    },
-    {
-      "type": "textarea",
-      "id": "description",
-      "label": "Description",
-      "default": "Browse the collections and discover something you'll love."
-    }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "EXPLORE THE STORE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by collection" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Browse the collections and discover something you'll love." },
+    { "type": "collection_list", "id": "collections", "label": "Collections to display", "limit": 12 },
+    { "type": "range", "id": "collections_to_show", "label": "Collections to show", "min": 2, "max": 12, "step": 1, "default": 4 }
   ],
   "presets": [
-    {
-      "name": "Shop by collection"
-    }
+    { "name": "Shop by collection" }
   ]
 }
 {% endschema %}
