@@ -1,13 +1,21 @@
 <div class="announcement-bar">
   <p class="announcement-bar__message">{{ section.settings.message | escape }}</p>
+  {% if section.settings.link != blank %}
+    <a class="announcement-bar__link" href="{{ section.settings.link }}">
+      {{ section.settings.link_label | default: 'Shop now' | escape }}
+      <span aria-hidden="true">→</span>
+    </a>
+  {% endif %}
 </div>
 
 {% style %}
   .announcement-bar {
-    display: grid;
-    min-height: 2.5rem;
-    place-items: center;
-    padding: 0.6rem 1rem;
+    display: flex;
+    min-height: 2.55rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem 1rem;
+    padding: 0.55rem 1.25rem;
     background: #17212b;
     color: #f7f1e6;
     text-align: center;
@@ -15,22 +23,55 @@
 
   .announcement-bar__message {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    line-height: 1.4;
+    letter-spacing: 0.105em;
+    line-height: 1.45;
     text-transform: uppercase;
+  }
+
+  .announcement-bar__link {
+    display: inline-flex;
+    min-height: 1.8rem;
+    align-items: center;
+    gap: 0.35rem;
+    color: #e6c995;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.2rem;
+    text-transform: uppercase;
+    transition: text-decoration-color 160ms ease;
+  }
+
+  .announcement-bar__link:hover,
+  .announcement-bar__link:focus-visible {
+    text-decoration-color: currentColor;
   }
 
   @media screen and (max-width: 749px) {
     .announcement-bar {
-      min-height: 2.35rem;
-      padding: 0.55rem 0.85rem;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.65rem;
+      padding: 0.5rem 0.85rem;
     }
 
     .announcement-bar__message {
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
+      font-size: 0.64rem;
+      letter-spacing: 0.075em;
+    }
+
+    .announcement-bar__link {
+      min-height: 1.5rem;
+      font-size: 0.64rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .announcement-bar__link {
+      transition: none;
     }
   }
 {% endstyle %}
@@ -44,6 +85,17 @@
       "id": "message",
       "label": "Announcement message",
       "default": "Discover the latest styles at Metro Shoes"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Optional announcement link"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Shop now"
     }
   ]
 }
