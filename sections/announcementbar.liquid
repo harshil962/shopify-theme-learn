@@ -79,6 +79,7 @@
 
         // Convert the configured India wall-clock time to an absolute timestamp.
         const saleStart = Date.UTC(year, month - 1, day, hour, minute) - (5 * 60 + 30) * 60 * 1000;
+        let timerId;
         const update = () => {
           const remaining = saleStart - Date.now();
           if (remaining <= 0) {
@@ -98,7 +99,7 @@
         };
 
         update();
-        const timerId = window.setInterval(update, 1000);
+        timerId = window.setInterval(update, 1000);
       });
     };
 
