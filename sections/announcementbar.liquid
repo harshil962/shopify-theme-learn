@@ -8,27 +8,65 @@
         <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"></path></svg>
       </a>
     {% endif %}
+    {% if section.settings.show_ist_clock %}
+      <span class="announcement-bar__clock-wrap" aria-label="Current India time">
+        <span class="announcement-bar__clock-label">IST</span>
+        <time class="announcement-bar__clock" data-ist-clock aria-live="off">--:--:--</time>
+      </span>
+    {% endif %}
   </div>
 </div>
 {% style %}
 .announcement-bar{width:100%;background:var(--color-announcement-background,#17212b);color:var(--color-announcement-text,#f7f1e6)}
-.announcement-bar__inner{display:flex;min-height:2.45rem;align-items:center;justify-content:center;gap:.65rem;padding:.45rem 1rem;text-align:center}
+.announcement-bar__inner{display:flex;min-height:2.45rem;align-items:center;justify-content:center;gap:.65rem;padding:.45rem 1rem;text-align:center;flex-wrap:wrap}
+.announcement-bar__clock-wrap{display:inline-flex;align-items:center;gap:.35rem;padding-left:.65rem;border-left:1px solid rgba(255,255,255,.28);font-variant-numeric:tabular-nums;white-space:nowrap}
+.announcement-bar__clock-label{color:var(--color-accent,#d2b783);font-size:.62rem;font-weight:800;letter-spacing:.12em}
+.announcement-bar__clock{font-size:.68rem;font-weight:600;letter-spacing:.04em}
 .announcement-bar__mark{width:.32rem;height:.32rem;flex:0 0 .32rem;border-radius:50%;background:var(--color-accent,#b99a62)}
 .announcement-bar__message{margin:0;font-size:.68rem;font-weight:500;letter-spacing:.12em;line-height:1.45;text-transform:uppercase}
 .announcement-bar__link{display:inline-flex;align-items:center;gap:.35rem;color:var(--color-announcement-text,#f7f1e6);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-decoration:underline;text-decoration-color:var(--color-accent,#b99a62);text-underline-offset:.22rem;text-transform:uppercase;white-space:nowrap;transition:color 160ms ease}
 .announcement-bar__link:hover{color:var(--color-accent,#d2b783)}
 .announcement-bar__link svg{width:.85rem;height:.85rem;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.4;transition:transform 160ms ease}
 .announcement-bar__link:hover svg{transform:translateX(3px)}
-@media(max-width:600px){.announcement-bar__inner{min-height:2.35rem;gap:.45rem;padding-inline:.65rem}.announcement-bar__message{font-size:.58rem;letter-spacing:.07em}.announcement-bar__link{font-size:.58rem;letter-spacing:.06em}.announcement-bar__link svg{width:.72rem;height:.72rem}}
+@media(max-width:600px){.announcement-bar__inner{min-height:2.35rem;gap:.45rem;padding-inline:.65rem}.announcement-bar__message{font-size:.58rem;letter-spacing:.07em}.announcement-bar__link{font-size:.58rem;letter-spacing:.06em}.announcement-bar__link svg{width:.72rem;height:.72rem}.announcement-bar__clock-wrap{padding-left:.45rem;gap:.25rem}.announcement-bar__clock-label{font-size:.55rem}.announcement-bar__clock{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){.announcement-bar__link,.announcement-bar__link svg{transition:none}}
 {% endstyle %}
+
+<script>
+  (() => {
+    const updateIndiaClocks = (root = document) => {
+      root.querySelectorAll('[data-ist-clock]').forEach((clock) => {
+        if (clock.dataset.clockReady === 'true') return;
+        clock.dataset.clockReady = 'true';
+
+        const refresh = () => {
+          clock.textContent = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+          }).format(new Date());
+        };
+
+        refresh();
+        window.setInterval(refresh, 1000);
+      });
+    };
+
+    updateIndiaClocks();
+    document.addEventListener('shopify:section:load', (event) => updateIndiaClocks(event.target));
+  })();
+</script>
+
 {% schema %}
 {
   "name":"Announcement bar",
   "settings":[
     {"type":"text","id":"message","label":"Announcement message","default":"Discover the latest styles at Metro Shoes"},
     {"type":"url","id":"link","label":"Optional announcement link"},
-    {"type":"text","id":"link_label","label":"Link label","default":"Shop now"}
+    {"type":"text","id":"link_label","label":"Link label","default":"Shop now"},
+    {"type":"checkbox","id":"show_ist_clock","label":"Show live India time (IST)","default":true}
   ]
 }
 {% endschema %}
