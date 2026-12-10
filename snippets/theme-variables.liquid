@@ -33,8 +33,8 @@
 
     --button-radius: {{ settings.button_radius }}px;
     --button-border-width: {{ settings.button_border_width }}px;
-    --button-background: {{ settings.button_background }};
-    --button-text: {{ settings.button_text }};
+    --button-background: {% if settings.button_style == 'outline' %}transparent{% else %}{{ settings.button_background }}{% endif %};
+    --button-text: {% if settings.button_style == 'outline' %}{{ settings.button_background }}{% else %}{{ settings.button_text }}{% endif %};
     --button-border: {{ settings.button_border }};
     --button-text-transform: {% if settings.button_uppercase %}uppercase{% else %}none{% endif %};
     --button-style: {{ settings.button_style }};
@@ -45,12 +45,13 @@
     --product-text-align: {{ settings.product_text_alignment }};
     --product-image-ratio: {% case settings.product_image_ratio %}{% when 'square' %}1 / 1{% when 'portrait' %}3 / 4{% when 'landscape' %}4 / 3{% else %}auto{% endcase %};
 
-    --collection-card-radius: {{ settings.product_card_radius }}px;
+    --collection-card-radius: {{ settings.collection_card_radius }}px;
     --collection-card-style: {{ settings.collection_card_style }};
     --collection-text-align: {{ settings.collection_text_alignment }};
     --collection-image-ratio: {% case settings.collection_image_ratio %}{% when 'square' %}1 / 1{% when 'portrait' %}3 / 4{% when 'landscape' %}4 / 3{% else %}auto{% endcase %};
 
     --blog-card-style: {{ settings.blog_card_style }};
+    --blog-card-radius: {{ settings.blog_card_radius }}px;
     --blog-text-align: {{ settings.blog_text_alignment }};
     --blog-image-ratio: {% case settings.blog_image_ratio %}{% when 'square' %}1 / 1{% when 'portrait' %}3 / 4{% when 'landscape' %}4 / 3{% else %}auto{% endcase %};
 
@@ -73,6 +74,6 @@
     --variant-text: {{ settings.variant_text }};
     --variant-border: {{ settings.variant_border }};
     --logo-width: {{ settings.logo_width }}px;
-    --hover-animation: {% if settings.enable_hover_animations %}1{% else %}0{% endif %};
+    --hover-transform: {% if settings.enable_hover_animations %}translateY(-2px){% else %}none{% endif %};
   }
 {% endstyle %}

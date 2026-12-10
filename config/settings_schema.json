@@ -411,6 +411,16 @@
           }
         ],
         "default": "left"
+      },
+      {
+        "type": "range",
+        "id": "collection_card_radius",
+        "label": "Card corner radius",
+        "min": 0,
+        "max": 30,
+        "step": 2,
+        "unit": "px",
+        "default": 8
       }
     ]
   },
@@ -476,6 +486,16 @@
           }
         ],
         "default": "left"
+      },
+      {
+        "type": "range",
+        "id": "blog_card_radius",
+        "label": "Card corner radius",
+        "min": 0,
+        "max": 30,
+        "step": 2,
+        "unit": "px",
+        "default": 8
       }
     ]
   },
@@ -626,25 +646,9 @@
     "name": "Cart",
     "settings": [
       {
-        "type": "select",
-        "id": "cart_style",
-        "label": "Cart presentation",
-        "options": [
-          {
-            "value": "page",
-            "label": "Cart page"
-          },
-          {
-            "value": "drawer",
-            "label": "Cart drawer (requires drawer implementation)"
-          }
-        ],
-        "default": "page"
-      },
-      {
         "type": "checkbox",
-        "id": "cart_show_vendor",
-        "label": "Show product vendor in cart",
+        "id": "cart_compact_layout",
+        "label": "Use compact cart spacing",
         "default": false
       }
     ]
@@ -657,12 +661,6 @@
         "id": "enable_hover_animations",
         "label": "Enable subtle hover effects",
         "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "enable_scroll_reveal",
-        "label": "Enable scroll reveal",
-        "default": false
       }
     ]
   },

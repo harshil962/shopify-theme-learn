@@ -15,6 +15,15 @@
           {{ shop.email | escape }}
         </a>
       </p>
+      {% if settings.social_instagram != blank or settings.social_facebook != blank or settings.social_youtube != blank or settings.social_tiktok != blank or settings.social_pinterest != blank %}
+        <nav class="footer-social" aria-label="Social media">
+          {% if settings.social_instagram != blank %}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>{% endif %}
+          {% if settings.social_facebook != blank %}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener noreferrer">Facebook</a>{% endif %}
+          {% if settings.social_youtube != blank %}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener noreferrer">YouTube</a>{% endif %}
+          {% if settings.social_tiktok != blank %}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer">TikTok</a>{% endif %}
+          {% if settings.social_pinterest != blank %}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener noreferrer">Pinterest</a>{% endif %}
+        </nav>
+      {% endif %}
     </div>
   </div>
 </div>
@@ -84,6 +93,10 @@
     text-underline-offset: 0.25em;
     transition: color 160ms ease;
   }
+
+  .footer-social { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+  .footer-social a { color: var(--color-footer-text, #e2e8f0); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.2em; }
 
   .footer-contact a:hover {
     color: #fff;
