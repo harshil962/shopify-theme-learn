@@ -12,67 +12,96 @@
       </ul>
     </nav>
 
-    <form class="header-section__search" action="{{ routes.search_url }}" method="get" role="search">
-      <button class="header-section__search-button" type="submit" aria-label="Search">
+    <details class="header-section__search">
+      <summary class="header-section__search-toggle" aria-label="Open search">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="10.8" cy="10.8" r="6.8"></circle>
           <path d="m16 16 5 5"></path>
         </svg>
         <span>Search</span>
-      </button>
-    </form>
+      </summary>
+      <form class="header-section__search-panel" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="visually-hidden" for="HeaderSearchInput">Search products</label>
+        <input
+          id="HeaderSearchInput"
+          class="header-section__search-input"
+          type="search"
+          name="q"
+          placeholder="Search products..."
+          autocomplete="off"
+        >
+        <button class="header-section__search-submit" type="submit" aria-label="Submit search">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+        </button>
+      </form>
+    </details>
   </div>
 </div>
 
 {% style %}
   .header-section__width {
+    position: relative;
+    z-index: 10;
     width: 100%;
-    background: #fff;
     border-bottom: 1px solid #e9e4da;
+    background: #fff;
   }
 
   .header-section {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     min-height: 5.25rem;
     align-items: center;
-    gap: 2rem;
+    gap: clamp(1rem, 2.5vw, 2.5rem);
   }
 
   .header-section__brand {
     justify-self: start;
     color: #17212b;
     font-family: var(--heading-font);
-    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
     font-weight: 700;
     letter-spacing: 0.055em;
     line-height: 1.1;
     text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .header-section__brand:focus-visible,
+  .header-section__link:focus-visible,
+  .header-section__search-toggle:focus-visible,
+  .header-section__search-submit:focus-visible {
+    outline: 2px solid #9a7843;
+    outline-offset: 4px;
   }
 
   .header-section__menu {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(1.1rem, 2.5vw, 2.25rem);
+    gap: clamp(1rem, 2.5vw, 2.25rem);
   }
 
   .header-section__link {
     position: relative;
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 2.9rem;
     align-items: center;
     color: #35404a;
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.025em;
+    white-space: nowrap;
     transition: color 160ms ease;
   }
 
   .header-section__link::after {
     position: absolute;
     right: 0;
-    bottom: 0.35rem;
+    bottom: 0.45rem;
     left: 0;
     height: 1px;
     background: #b99a62;
@@ -93,12 +122,14 @@
   }
 
   .header-section__search {
+    position: relative;
     justify-self: end;
   }
 
-  .header-section__search-button {
+  .header-section__search-toggle {
     display: inline-flex;
-    min-height: 2.65rem;
+    min-width: 6.25rem;
+    min-height: 2.7rem;
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
@@ -111,19 +142,30 @@
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.025em;
+    list-style: none;
     transition:
       background-color 160ms ease,
       border-color 160ms ease,
       color 160ms ease;
   }
 
-  .header-section__search-button:hover {
+  .header-section__search-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .header-section__search-toggle::marker {
+    content: '';
+  }
+
+  .header-section__search-toggle:hover,
+  .header-section__search[open] .header-section__search-toggle {
     border-color: #17212b;
     background: #17212b;
     color: #fff;
   }
 
-  .header-section__search-button svg {
+  .header-section__search-toggle svg,
+  .header-section__search-submit svg {
     width: 1rem;
     height: 1rem;
     fill: none;
@@ -133,11 +175,72 @@
     stroke-width: 1.7;
   }
 
-  @media screen and (max-width: 749px) {
+  .header-section__search-panel {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    width: min(21rem, calc(100vw - 2rem));
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem;
+    border: 1px solid #e9e4da;
+    border-radius: 0.85rem;
+    background: #fff;
+    box-shadow: 0 14px 36px rgb(23 33 43 / 14%);
+  }
+
+  .header-section__search-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.7rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: #f8f7f4;
+    color: #17212b;
+    font: inherit;
+    font-size: 0.875rem;
+  }
+
+  .header-section__search-input:focus {
+    outline: 2px solid #b99a62;
+    outline-offset: 1px;
+  }
+
+  .header-section__search-submit {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 2.5rem;
+    place-items: center;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #17212b;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .header-section__search-submit:hover {
+    background: #9a7843;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  @media screen and (max-width: 900px) {
     .header-section {
       grid-template-columns: 1fr auto;
-      gap: 0.65rem 1rem;
-      padding-block: 1rem 0.85rem;
+      gap: 0.75rem 1rem;
+      padding-block: 0.9rem 0.75rem;
     }
 
     .header-section__brand {
@@ -153,32 +256,69 @@
     .header-section .primary-navigation {
       grid-column: 1 / -1;
       grid-row: 2;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .header-section .primary-navigation::-webkit-scrollbar {
+      display: none;
     }
 
     .header-section__menu {
+      width: max-content;
+      min-width: 100%;
       justify-content: center;
-      gap: clamp(1rem, 5vw, 1.75rem);
+      gap: clamp(1.25rem, 5vw, 2.5rem);
     }
 
     .header-section__link {
-      min-height: 2.25rem;
-      font-size: 0.8rem;
+      min-height: 2.5rem;
+      font-size: 0.84rem;
     }
 
     .header-section__link::after {
-      bottom: 0.1rem;
+      bottom: 0.2rem;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .header-section {
+      padding-block: 0.75rem 0.65rem;
     }
 
-    .header-section__search-button {
-      min-height: 2.4rem;
-      padding-inline: 0.8rem;
+    .header-section__brand {
+      font-size: 1.08rem;
+      letter-spacing: 0.035em;
+    }
+
+    .header-section__search-toggle {
+      min-width: 2.7rem;
+      width: 2.7rem;
+      min-height: 2.7rem;
+      padding: 0;
+      font-size: 0;
+    }
+
+    .header-section__search-toggle svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    .header-section__menu {
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-section__link {
+      font-size: 0.78rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .header-section__link,
     .header-section__link::after,
-    .header-section__search-button {
+    .header-section__search-toggle {
       transition: none;
     }
   }
