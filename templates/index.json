@@ -4,7 +4,7 @@
  *
  * This file may be updated by the Shopify admin theme editor
  * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
+ * made may be overwritten.
  * ------------------------------------------------------------
  */
 {
@@ -14,23 +14,41 @@
       "name": "Hero banner",
       "settings": {
         "banner": "shopify://shop_images/theme_cover_image.jpg",
-        "heading_text": "hello everyone",
-        "description_text": "this is my first decs",
-        "full_width_Section": false
+        "eyebrow": "THE METRO EDIT",
+        "heading_text": "Discover your next favourite style",
+        "description_text": "Explore thoughtfully selected styles for every day and every occasion.",
+        "primary_label": "Shop the collection",
+        "primary_link": "/collections/summer-collection",
+        "secondary_label": "Browse all products",
+        "secondary_link": "/collections/all"
       }
+    },
+    "store_benefits": {
+      "type": "store-benefits",
+      "settings": {}
     },
     "collection_details": {
       "type": "collection-details",
-      "settings": {}
+      "settings": {
+        "collection": "summer-collection",
+        "eyebrow": "CURATED FOR YOU",
+        "heading": "A collection worth exploring"
+      }
     },
-    "footer": {
-      "type": "footer",
-      "settings": {}
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "collection": "summer-collection",
+        "eyebrow": "THE LATEST EDIT",
+        "heading": "Explore the collection",
+        "products_to_show": 4
+      }
     }
   },
   "order": [
     "hero_banner_wpAVab",
+    "store_benefits",
     "collection_details",
-    "footer"
+    "featured_products"
   ]
 }

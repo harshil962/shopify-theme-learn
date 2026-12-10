@@ -1,23 +1,200 @@
 {%- liquid
-  assign full_width_Section = section.settings.full_width_Section
-  assign banner = section.settings.banner
-  assign heading_text = section.settings.heading_text
-  assign description_text = section.settings.description_text
+  assign hero_image = section.settings.banner
+  assign primary_link = section.settings.primary_link | default: routes.all_products_collection_url
+  assign secondary_link = section.settings.secondary_link | default: routes.all_products_collection_url
 -%}
-<div class="hero-banner page-width {%  if full_width_Section %}page-width--full{% endif %}">
-  <div class="image-wrapper hero-banner__image">
-    {% if banner != blank %}
-      {{ banner | image_url: width: 1000 | image_tag }}
+
+<section class="hero-banner" aria-label="{{ section.settings.heading_text | escape }}">
+  <div class="hero-banner__media">
+    {% if hero_image != blank %}
+      {{
+        hero_image
+        | image_url: width: 2400
+        | image_tag:
+          widths: '750, 1100, 1500, 1800, 2200, 2400',
+          sizes: '100vw',
+          class: 'hero-banner__image',
+          loading: 'eager',
+          fetchpriority: 'high'
+      }}
     {% else %}
-      {{ 'hero-apparel-1' | placeholder_svg_tag }}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'hero-banner__image hero-banner__placeholder' }}
     {% endif %}
+    <div class="hero-banner__scrim"></div>
   </div>
 
-  <div class="hero-banner__text">
-    <h2>{{ heading_text }}</h2>
-    <p> {{ description_text }}</p>
+  <div class="hero-banner__content page-width">
+    <div class="hero-banner__copy">
+      {% if section.settings.eyebrow != blank %}
+        <p class="hero-banner__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading_text != blank %}
+        <h1 class="hero-banner__heading">{{ section.settings.heading_text | escape }}</h1>
+      {% endif %}
+      {% if section.settings.description_text != blank %}
+        <p class="hero-banner__description">{{ section.settings.description_text | escape }}</p>
+      {% endif %}
+      <div class="hero-banner__actions">
+        {% if section.settings.primary_label != blank %}
+          <a class="hero-banner__button hero-banner__button--primary" href="{{ primary_link }}">
+            {{ section.settings.primary_label | escape }}
+            <span aria-hidden="true">→</span>
+          </a>
+        {% endif %}
+        {% if section.settings.secondary_label != blank %}
+          <a class="hero-banner__button hero-banner__button--secondary" href="{{ secondary_link }}">
+            {{ section.settings.secondary_label | escape }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
   </div>
-</div>
+</section>
+
+{% style %}
+  .hero-banner {
+    position: relative;
+    display: flex;
+    min-height: clamp(34rem, 65vw, 48rem);
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: #1b2024;
+    color: #fff;
+  }
+
+  .hero-banner__media,
+  .hero-banner__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-banner__media { z-index: -2; }
+
+  .hero-banner__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-banner__placeholder {
+    background: #d8d1c6;
+  }
+
+  .hero-banner__scrim {
+    z-index: 1;
+    background: linear-gradient(90deg, rgb(12 17 20 / 78%) 0%, rgb(12 17 20 / 56%) 42%, rgb(12 17 20 / 8%) 100%);
+  }
+
+  .hero-banner__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  .hero-banner__copy {
+    max-width: 43rem;
+  }
+
+  .hero-banner__eyebrow {
+    margin: 0 0 1.15rem;
+    color: #e5c995;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1.4;
+  }
+
+  .hero-banner__heading {
+    max-width: 12ch;
+    margin: 0;
+    color: #fff;
+    font-family: var(--heading-font, inherit);
+    font-size: clamp(2.8rem, 6.3vw, 5.8rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .hero-banner__description {
+    max-width: 34rem;
+    margin: 1.5rem 0 0;
+    color: rgb(255 255 255 / 86%);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.75;
+  }
+
+  .hero-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .hero-banner__button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.075em;
+    line-height: 1.2;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+
+  .hero-banner__button:hover { transform: translateY(-2px); }
+
+  .hero-banner__button--primary {
+    border-color: #c5a875;
+    background: #c5a875;
+    color: #17212b;
+  }
+
+  .hero-banner__button--primary:hover {
+    border-color: #e1c99e;
+    background: #e1c99e;
+  }
+
+  .hero-banner__button--secondary {
+    border-color: rgb(255 255 255 / 65%);
+    background: rgb(255 255 255 / 5%);
+    color: #fff;
+  }
+
+  .hero-banner__button--secondary:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 14%);
+  }
+
+  @media screen and (max-width: 749px) {
+    .hero-banner { min-height: 35rem; }
+    .hero-banner__image { object-position: 62% center; }
+    .hero-banner__scrim {
+      background: linear-gradient(90deg, rgb(12 17 20 / 76%) 0%, rgb(12 17 20 / 55%) 72%, rgb(12 17 20 / 28%) 100%);
+    }
+    .hero-banner__content { padding-block: 4rem; }
+    .hero-banner__heading { max-width: 11ch; font-size: clamp(2.65rem, 12vw, 4rem); }
+    .hero-banner__actions { align-items: stretch; flex-direction: column; max-width: 19rem; }
+    .hero-banner__button { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-banner__button { transition: none; }
+  }
+{% endstyle %}
 
 {% schema %}
 {
@@ -31,19 +208,43 @@
     },
     {
       "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "THE METRO EDIT"
+    },
+    {
+      "type": "text",
       "id": "heading_text",
-      "label": "Heading Text"
+      "label": "Heading",
+      "default": "Discover your next favourite style"
     },
     {
       "type": "textarea",
       "id": "description_text",
-      "label": "Description Text"
+      "label": "Description",
+      "default": "Explore thoughtfully selected styles for every day and every occasion."
     },
     {
-      "type": "checkbox",
-      "id": "full_width_Section",
-      "label": "full width section",
-      "default": false
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "Browse all products"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
     }
   ],
   "presets": [
