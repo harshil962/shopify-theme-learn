@@ -1,46 +1,36 @@
 <div class="announcement-bar">
-  <p class="announcement-bar__message">Hello announcement</p>
+  <p class="announcement-bar__message">{{ section.settings.message | escape }}</p>
 </div>
 
 {% style %}
   .announcement-bar {
-    position: relative;
     display: grid;
-    min-height: 2.75rem;
+    min-height: 2.5rem;
     place-items: center;
-    padding: 0.65rem 1rem;
-    overflow: hidden;
-    background: linear-gradient(110deg, #172554, #1e3a8a);
-    color: #fff;
+    padding: 0.6rem 1rem;
+    background: #17212b;
+    color: #f7f1e6;
     text-align: center;
   }
 
-  .announcement-bar::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #60a5fa, #bfdbfe, #60a5fa);
-    content: '';
-  }
-
   .announcement-bar__message {
-    max-width: 100%;
-    font-size: 0.8125rem;
+    margin: 0;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.12em;
     line-height: 1.4;
+    text-transform: uppercase;
   }
 
   @media screen and (max-width: 749px) {
     .announcement-bar {
-      min-height: 2.5rem;
-      padding-inline: 1rem;
+      min-height: 2.35rem;
+      padding: 0.55rem 0.85rem;
     }
 
     .announcement-bar__message {
-      font-size: 0.75rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
     }
   }
 {% endstyle %}
@@ -48,6 +38,13 @@
 {% schema %}
 {
   "name": "Announcement bar",
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Announcement message",
+      "default": "Discover the latest styles at Metro Shoes"
+    }
+  ]
 }
 {% endschema %}
