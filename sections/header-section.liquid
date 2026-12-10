@@ -22,14 +22,7 @@
       </summary>
       <form class="header-section__search-panel" action="{{ routes.search_url }}" method="get" role="search">
         <label class="visually-hidden" for="HeaderSearchInput">Search products</label>
-        <input
-          id="HeaderSearchInput"
-          class="header-section__search-input"
-          type="search"
-          name="q"
-          placeholder="Search products..."
-          autocomplete="off"
-        >
+        <input id="HeaderSearchInput" class="header-section__search-input" type="search" name="q" placeholder="Search products..." autocomplete="off">
         <button class="header-section__search-submit" type="submit" aria-label="Submit search">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <circle cx="10.8" cy="10.8" r="6.8"></circle>
@@ -46,8 +39,8 @@
     position: relative;
     z-index: 10;
     width: 100%;
-    border-bottom: 1px solid #e9e4da;
-    background: #fff;
+    border-bottom: 1px solid var(--color-border, #e9e4da);
+    background: var(--color-background, #fff);
   }
 
   .header-section {
@@ -60,7 +53,7 @@
 
   .header-section__brand {
     justify-self: start;
-    color: #17212b;
+    color: var(--color-primary, #17212b);
     font-family: var(--heading-font);
     font-size: clamp(1.15rem, 2vw, 1.55rem);
     font-weight: 700;
@@ -74,7 +67,7 @@
   .header-section__link:focus-visible,
   .header-section__search-toggle:focus-visible,
   .header-section__search-submit:focus-visible {
-    outline: 2px solid #9a7843;
+    outline: 2px solid var(--color-accent, #9a7843);
     outline-offset: 4px;
   }
 
@@ -90,7 +83,7 @@
     display: inline-flex;
     min-height: 2.9rem;
     align-items: center;
-    color: #35404a;
+    color: var(--color-text, #35404a);
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.025em;
@@ -104,7 +97,7 @@
     bottom: 0.45rem;
     left: 0;
     height: 1px;
-    background: #b99a62;
+    background: var(--color-accent, #b99a62);
     content: '';
     transform: scaleX(0);
     transform-origin: left;
@@ -113,7 +106,7 @@
 
   .header-section__link:hover,
   .header-section__link:focus-visible {
-    color: #9a7843;
+    color: var(--color-accent, #9a7843);
   }
 
   .header-section__link:hover::after,
@@ -134,33 +127,25 @@
     justify-content: center;
     gap: 0.55rem;
     padding: 0.55rem 0.9rem;
-    border: 1px solid #d8d0c2;
+    border: 1px solid var(--color-border, #d8d0c2);
     border-radius: 999px;
-    background: #fff;
-    color: #17212b;
+    background: var(--color-background, #fff);
+    color: var(--color-primary, #17212b);
     cursor: pointer;
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.025em;
     list-style: none;
-    transition:
-      background-color 160ms ease,
-      border-color 160ms ease,
-      color 160ms ease;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
 
-  .header-section__search-toggle::-webkit-details-marker {
-    display: none;
-  }
-
-  .header-section__search-toggle::marker {
-    content: '';
-  }
+  .header-section__search-toggle::-webkit-details-marker { display: none; }
+  .header-section__search-toggle::marker { content: ''; }
 
   .header-section__search-toggle:hover,
   .header-section__search[open] .header-section__search-toggle {
-    border-color: #17212b;
-    background: #17212b;
+    border-color: var(--color-primary, #17212b);
+    background: var(--color-primary, #17212b);
     color: #fff;
   }
 
@@ -185,9 +170,9 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.55rem;
-    border: 1px solid #e9e4da;
+    border: 1px solid var(--color-border, #e9e4da);
     border-radius: 0.85rem;
-    background: #fff;
+    background: var(--color-background, #fff);
     box-shadow: 0 14px 36px rgb(23 33 43 / 14%);
   }
 
@@ -199,13 +184,13 @@
     border: 0;
     border-radius: 0.45rem;
     background: #f8f7f4;
-    color: #17212b;
+    color: var(--color-text, #17212b);
     font: inherit;
     font-size: 0.875rem;
   }
 
   .header-section__search-input:focus {
-    outline: 2px solid #b99a62;
+    outline: 2px solid var(--color-accent, #b99a62);
     outline-offset: 1px;
   }
 
@@ -217,13 +202,13 @@
     place-items: center;
     border: 0;
     border-radius: 0.5rem;
-    background: #17212b;
+    background: var(--color-primary, #17212b);
     color: #fff;
     cursor: pointer;
   }
 
   .header-section__search-submit:hover {
-    background: #9a7843;
+    background: var(--color-accent, #9a7843);
   }
 
   .visually-hidden {
@@ -243,15 +228,8 @@
       padding-block: 0.9rem 0.75rem;
     }
 
-    .header-section__brand {
-      grid-column: 1;
-      grid-row: 1;
-    }
-
-    .header-section__search {
-      grid-column: 2;
-      grid-row: 1;
-    }
+    .header-section__brand { grid-column: 1; grid-row: 1; }
+    .header-section__search { grid-column: 2; grid-row: 1; }
 
     .header-section .primary-navigation {
       grid-column: 1 / -1;
@@ -261,9 +239,7 @@
       scrollbar-width: none;
     }
 
-    .header-section .primary-navigation::-webkit-scrollbar {
-      display: none;
-    }
+    .header-section .primary-navigation::-webkit-scrollbar { display: none; }
 
     .header-section__menu {
       width: max-content;
@@ -277,20 +253,12 @@
       font-size: 0.84rem;
     }
 
-    .header-section__link::after {
-      bottom: 0.2rem;
-    }
+    .header-section__link::after { bottom: 0.2rem; }
   }
 
   @media screen and (max-width: 480px) {
-    .header-section {
-      padding-block: 0.75rem 0.65rem;
-    }
-
-    .header-section__brand {
-      font-size: 1.08rem;
-      letter-spacing: 0.035em;
-    }
+    .header-section { padding-block: 0.75rem 0.65rem; }
+    .header-section__brand { font-size: 1.08rem; letter-spacing: 0.035em; }
 
     .header-section__search-toggle {
       min-width: 2.7rem;
@@ -300,27 +268,15 @@
       font-size: 0;
     }
 
-    .header-section__search-toggle svg {
-      width: 1.1rem;
-      height: 1.1rem;
-    }
-
-    .header-section__menu {
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .header-section__link {
-      font-size: 0.78rem;
-    }
+    .header-section__search-toggle svg { width: 1.1rem; height: 1.1rem; }
+    .header-section__menu { justify-content: space-between; gap: 1rem; }
+    .header-section__link { font-size: 0.78rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .header-section__link,
     .header-section__link::after,
-    .header-section__search-toggle {
-      transition: none;
-    }
+    .header-section__search-toggle { transition: none; }
   }
 {% endstyle %}
 
