@@ -1,4 +1,18 @@
 /* Global theme settings */
+/* Shared content container: 1440px maximum on every page section. */
+.page-width {
+  width: calc(100% - 48px);
+  max-width: 1440px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 749px) {
+  .page-width {
+    width: calc(100% - 32px);
+  }
+}
+
 h1, h2, h3, h4, h5, h6 {
   text-transform: var(--heading-text-transform, none);
   font-family: var(--heading-font);
