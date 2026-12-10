@@ -23,11 +23,14 @@
       "type": "collection-details",
       "settings": {}
     },
-    "footer":{
-      "type":"footer",
-      "settings":{}
-
+    "footer": {
+      "type": "footer",
+      "settings": {}
     }
   },
-  "order": ["hero_banner_wpAVab","collection-details","footer"]
+  "order": [
+    "hero_banner_wpAVab",
+    "collection_details",
+    "footer"
+  ]
 }
