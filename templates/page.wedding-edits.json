@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "wedding_edits": {
+      "type": "wedding-edits",
+      "blocks": {
+        "ceremonial": {
+          "type": "edit",
+          "settings": {
+            "title": "Ceremonial Dressing",
+            "campaign_key": "ceremonial"
+          }
+        },
+        "sartorial": {
+          "type": "edit",
+          "settings": {
+            "title": "Sartorial Classics",
+            "campaign_key": "sartorial"
+          }
+        },
+        "dark": {
+          "type": "edit",
+          "settings": {
+            "title": "Dark Dressing",
+            "campaign_key": "dark"
+          }
+        },
+        "black_tie": {
+          "type": "edit",
+          "settings": {
+            "title": "The Black Tie Look",
+            "campaign_key": "black-tie"
+          }
+        }
+      },
+      "block_order": [
+        "ceremonial",
+        "sartorial",
+        "dark",
+        "black_tie"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "wedding_edits"
+  ]
+}
