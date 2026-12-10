@@ -189,7 +189,7 @@
         "max": 120,
         "step": 4,
         "unit": "px",
-        "default": 64
+        "default": 0
       },
       {
         "type": "range",
@@ -199,7 +199,7 @@
         "max": 80,
         "step": 4,
         "unit": "px",
-        "default": 40
+        "default": 0
       }
     ]
   },
@@ -596,22 +596,6 @@
   {
     "name": "Variant selectors",
     "settings": [
-      {
-        "type": "select",
-        "id": "variant_style",
-        "label": "Selector style",
-        "options": [
-          {
-            "value": "dropdown",
-            "label": "Dropdown"
-          },
-          {
-            "value": "pills",
-            "label": "Pills"
-          }
-        ],
-        "default": "dropdown"
-      },
       {
         "type": "range",
         "id": "variant_radius",
