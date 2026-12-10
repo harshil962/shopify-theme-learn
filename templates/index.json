@@ -12,6 +12,7 @@
     "metro_hero": {
       "type": "hero-banner",
       "settings": {
+        "banner": "shopify://shop_images/wedding-edit-hero-dark.jpg",
         "eyebrow": "METRO SHOES",
         "heading_text": "Find your style. Make it yours.",
         "description_text": "Explore a considered collection of everyday essentials and standout styles, selected to help you look and feel your best.",
