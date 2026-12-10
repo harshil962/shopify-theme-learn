@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "metro_hero": {
@@ -46,11 +37,16 @@
         "show_sold_out_badge": true,
         "sold_out_label": "Sold out"
       }
+    },
+    "homepage_contact": {
+      "type": "homepage-contact-form",
+      "settings": {}
     }
   },
   "order": [
     "metro_hero",
     "shop_by_category",
-    "featured_products"
+    "featured_products",
+    "homepage_contact"
   ]
 }
