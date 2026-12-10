@@ -1,258 +1,101 @@
-
-{% liquid
-  assign menu = section.settings.menu
-%}
-
-<div class="page-width header-section__width">
-  <div class="header-section">
-    <a class="header-section__brand" href="{{ routes.root_url }}">
-      {{ shop.name | escape }}
+<div class="header-section__width">
+  <div class="header-section page-width">
+    <a class="header-section__brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+      {% if settings.logo != blank %}
+        {{ settings.logo | image_url: width: 600 | image_tag: class: 'header-section__logo', widths: '100, 150, 200, 300, 450, 600', alt: shop.name }}
+      {% else %}
+        <span class="header-section__wordmark">{{ shop.name | escape }}</span>
+      {% endif %}
     </a>
-    <nav class="primary-navigation" aria-label="Primary navigation">
-      <ul class="menu header-section__menu">
-        {% for link in menu.links %}
-          {% if link.links != blank %}
-            <li class="header-section__item">
-              <details class="dropdown-list">
-                <summary class="header-section__trigger">
-                  <span>{{ link.title | escape }}</span>
-                  {% render 'icons', icon_name: 'chevron-down', icon_size: 16, icon_stroke: 1.8 %}
-                </summary>
-                <ul class="sub-menu header-section__submenu">
-                  {% for child in link.links %}
-                    {% if child.links != blank %}
+    <nav class="primary-navigation" aria-label="Main navigation">
+      {% if section.settings.menu != blank %}
+        <ul class="header-section__menu" role="list">
+          {% for link in section.settings.menu.links %}
+            <li class="header-section__menu-item{% if link.links != blank %} header-section__menu-item--has-children{% endif %}">
+              <a class="header-section__link{% if link.active or link.child_active %} is-active{% endif %}" href="{{ link.url }}">{{ link.title | escape }}</a>
+              {% if link.links != blank %}
+                <details class="header-section__submenu">
+                  <summary aria-label="Open {{ link.title | escape }} submenu"><span aria-hidden="true">⌄</span></summary>
+                  <ul class="header-section__submenu-list" role="list">
+                    {% for child_link in link.links %}
                       <li>
-                        <details class="dropdown-list-nested ">
-                          <summary class="header-section__trigger header-section__nested-trigger">
-                            <span>{{ child.title | escape }}</span>
-                            {% render 'icons', icon_name: 'chevron-right', icon_size: 16, icon_stroke: 1.8 %}
-                          </summary>
-                          <ul class="sub-menu sub-menu--flyout header-section__submenu">
-                            {% for grand_child in child.links %}
-                              <li>
-                                {{ grand_child.title | link_to: grand_child.url, class: 'header-section__link' }}
-                              </li>
+                        <a class="header-section__submenu-link{% if child_link.active or child_link.child_active %} is-active{% endif %}" href="{{ child_link.url }}">{{ child_link.title | escape }}</a>
+                        {% if child_link.links != blank %}
+                          <ul class="header-section__submenu-nested" role="list">
+                            {% for grandchild_link in child_link.links %}
+                              <li><a class="header-section__submenu-link" href="{{ grandchild_link.url }}">{{ grandchild_link.title | escape }}</a></li>
                             {% endfor %}
                           </ul>
-                        </details>
+                        {% endif %}
                       </li>
-                    {% else %}
-                      <li>
-                        {{ child.title | link_to: child.url, class: 'header-section__link' }}
-                      </li>
-                    {% endif %}
-                  {% endfor %}
-                </ul>
-              </details>
+                    {% endfor %}
+                  </ul>
+                </details>
+              {% endif %}
             </li>
-          {% else %}
-            <li class="header-section__item">
-              {{ link.title | link_to: link.url, class: 'header-section__link header-section__link--top' }}
-            </li>
-          {% endif %}
-        {% endfor %}
-      </ul>
+          {% endfor %}
+        </ul>
+      {% endif %}
     </nav>
+    <div class="header-section__actions">
+      {% if section.settings.show_search %}
+        <details class="header-section__search">
+          <summary class="header-section__icon-button header-section__search-toggle" aria-label="Open search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span class="header-section__action-label">Search</span>
+          </summary>
+          <form class="header-section__search-panel" action="{{ routes.search_url }}" method="get" role="search">
+            <label class="visually-hidden" for="HeaderSearchInput">Search products</label>
+            <input id="HeaderSearchInput" class="header-section__search-input" type="search" name="q" placeholder="Search products..." autocomplete="off">
+            <button class="header-section__search-submit" type="submit" aria-label="Submit search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+          </form>
+        </details>
+      {% endif %}
+      {% if section.settings.show_cart %}
+        <a class="header-section__icon-button header-section__cart" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} items">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 4.5h2l1.8 10.1a2 2 0 0 0 2 1.7h8.2a2 2 0 0 0 1.9-1.5L21 8H6.1"></path><circle cx="9.8" cy="19.2" r="1"></circle><circle cx="18" cy="19.2" r="1"></circle></svg>
+          <span class="header-section__action-label">Cart</span>
+          {% if cart.item_count > 0 %}<span class="header-section__cart-count">{{ cart.item_count }}</span>{% endif %}
+        </a>
+      {% endif %}
+    </div>
   </div>
 </div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const primaryNav = document.querySelector('.primary-navigation');
-
-    if (!primaryNav) return;
-
-    function closeAllDropdowns() {
-      const dropdowns = primaryNav.querySelectorAll('.dropdown-list[open], .dropdown-list-nested[open]');
-
-      dropdowns.forEach((dropdown) => {
-        dropdown.open = false;
-      });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      closeAllDropdowns();
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!primaryNav.contains(e.target)) {
-        closeAllDropdowns();
-      }
-    });
-  });
-</script>
-
 {% style %}
-  .header-section__width {
-    max-width: none;
-    padding-inline: clamp(1rem, 4vw, 4rem);
-    background: #fff;
-    border-bottom: 1px solid #e2e8f0;
-  }
-
-  .header-section {
-    display: flex;
-    max-width: var(--page-width);
-    min-height: 5rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    margin-inline: auto;
-  }
-
-  .header-section__brand {
-    flex: 0 0 auto;
-    color: #172554;
-    font-family: var(--heading-font);
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-  }
-
-  .header-section .primary-navigation {
-    align-self: stretch;
-  }
-
-  .header-section__menu {
-    display: flex;
-    height: 100%;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.25rem;
-  }
-
-  .header-section__item,
-  .header-section .dropdown-list,
-  .header-section .dropdown-list-nested {
-    position: relative;
-  }
-
-  .header-section__link,
-  .header-section__trigger {
-    display: flex;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-    padding: 0.65rem 0.9rem;
-    border-radius: 0.65rem;
-    color: #334155;
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.25;
-    transition:
-      background-color 160ms ease,
-      color 160ms ease;
-  }
-
-  .header-section__link--top,
-  .header-section__trigger {
-    white-space: nowrap;
-  }
-
-  .header-section__link:hover,
-  .header-section__trigger:hover,
-  .header-section__trigger:focus-visible,
-  .header-section details[open] > .header-section__trigger {
-    background: #eff6ff;
-    color: #1d4ed8;
-  }
-
-  .header-section__trigger svg {
-    flex: 0 0 auto;
-    transition: transform 160ms ease;
-  }
-
-  .header-section details[open] > .header-section__trigger svg {
-    transform: rotate(180deg);
-  }
-
-  .header-section .dropdown-list > .header-section__submenu,
-  .header-section .dropdown-list-nested > .header-section__submenu {
-    position: absolute;
-    z-index: 20;
-    top: calc(100% + 0.35rem);
-    left: 0;
-    min-width: 13rem;
-    padding: 0.4rem;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.85rem;
-    background: #fff;
-    box-shadow: 0 14px 35px rgb(15 23 42 / 12%);
-  }
-
-  .header-section__submenu .header-section__link,
-  .header-section__nested-trigger {
-    width: 100%;
-    min-height: 2.5rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-
-  .header-section__submenu .header-section__link {
-    padding-inline: 0.75rem;
-  }
-
-  .header-section__submenu--flyout,
-  .header-section .sub-menu--flyout {
-    top: 0;
-    left: calc(100% + 0.3rem);
-  }
-
-  @media screen and (max-width: 749px) {
-    .header-section {
-      min-height: auto;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.25rem;
-      padding-block: 1rem 0.75rem;
-    }
-
-    .header-section__brand {
-      text-align: center;
-    }
-
-    .header-section .primary-navigation {
-      align-self: auto;
-    }
-
-    .header-section__menu {
-      justify-content: center;
-      gap: 0.15rem;
-    }
-
-    .header-section__link--top,
-    .header-section__trigger {
-      padding-inline: 0.65rem;
-      font-size: 0.85rem;
-    }
-
-    .header-section .dropdown-list > .header-section__submenu {
-      top: calc(100% + 0.25rem);
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .header-section .dropdown-list-nested > .header-section__submenu {
-      position: static;
-      top: auto;
-      left: auto;
-      min-width: auto;
-      margin: 0 0.35rem 0.35rem;
-      transform: none;
-      box-shadow: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .header-section__link,
-    .header-section__trigger,
-    .header-section__trigger svg {
-      transition: none;
-    }
-  }
+.header-section__width{position:relative;z-index:20;width:100%;border-bottom:1px solid var(--color-border,#e9e4da);background:var(--color-background,#fff)}
+.header-section{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr);min-height:5.6rem;align-items:center;gap:clamp(1rem,2.5vw,2.75rem)}
+.header-section__brand{justify-self:start;color:var(--color-primary,#17212b);text-decoration:none;white-space:nowrap}
+.header-section__wordmark{display:inline-block;font-family:var(--heading-font,inherit);font-size:clamp(1.2rem,2vw,1.65rem);font-weight:700;letter-spacing:.075em;line-height:1.1;text-transform:uppercase}
+.header-section__logo{display:block;width:min(var(--logo-width,150px),100%);max-height:4rem;object-fit:contain}
+.header-section__menu{display:flex;align-items:center;justify-content:center;gap:clamp(1.1rem,2.35vw,2.35rem);margin:0;padding:0;list-style:none}.header-section__menu-item{list-style:none}
+.header-section__menu-item{position:relative;display:flex;align-items:center;gap:.15rem}
+.header-section__submenu{position:relative}
+.header-section__submenu>summary{display:grid;width:1.5rem;height:2rem;place-items:center;color:var(--color-text,#35404a);cursor:pointer;list-style:none}
+.header-section__submenu>summary::-webkit-details-marker{display:none}
+.header-section__submenu-list{position:absolute;top:calc(100% + .2rem);left:0;z-index:40;display:grid;min-width:13rem;gap:.15rem;margin:0;padding:.5rem;border:1px solid var(--color-border,#e9e4da);border-radius:.5rem;background:var(--color-background,#fff);box-shadow:0 14px 34px rgb(23 33 43 / 14%);list-style:none}
+.header-section__submenu-list li{display:grid;gap:.1rem}
+.header-section__submenu-link{display:block;padding:.65rem .75rem;border-radius:.3rem;color:var(--color-text,#35404a);font-size:.78rem;text-decoration:none}
+.header-section__submenu-link:hover,.header-section__submenu-link.is-active{background:var(--input-background,#f8f7f4);color:var(--color-accent,#9a7843)}
+.header-section__submenu-nested{display:grid;gap:.1rem;margin:0 0 0 .65rem;padding:0 0 0 .5rem;border-left:1px solid var(--color-border,#e9e4da);list-style:none}
+.header-section__submenu>summary:focus-visible,.header-section__submenu-link:focus-visible{outline:2px solid var(--color-accent,#9a7843);outline-offset:2px}
+.header-section__link{position:relative;display:inline-flex;min-height:5.6rem;align-items:center;color:var(--color-text,#35404a);font-size:.78rem;font-weight:600;letter-spacing:.095em;text-decoration:none;text-transform:uppercase;white-space:nowrap;transition:color 180ms ease}
+.header-section__link:after{position:absolute;right:0;bottom:1.55rem;left:0;height:1px;background:var(--color-accent,#b99a62);content:"";transform:scaleX(0);transform-origin:center;transition:transform 180ms ease}
+.header-section__link:hover,.header-section__link.is-active{color:var(--color-accent,#9a7843)}
+.header-section__link:hover:after,.header-section__link.is-active:after{transform:scaleX(1)}
+.header-section__actions{display:flex;align-items:center;justify-self:end;gap:.65rem}
+.header-section__icon-button{position:relative;display:inline-flex;min-width:2.8rem;min-height:2.8rem;align-items:center;justify-content:center;gap:.45rem;padding:.55rem .7rem;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--color-primary,#17212b);cursor:pointer;font:inherit;font-size:.78rem;font-weight:600;letter-spacing:.035em;text-decoration:none;list-style:none;transition:border-color 180ms ease,background-color 180ms ease,color 180ms ease}
+.header-section__icon-button:hover,.header-section__search[open] .header-section__search-toggle{border-color:var(--color-border,#e9e4da);background:var(--input-background,#f8f7f4)}
+.header-section__icon-button svg,.header-section__search-submit svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55}
+.header-section__search{position:relative}.header-section__search-toggle::-webkit-details-marker{display:none}.header-section__search-toggle::marker{content:""}
+.header-section__search-panel{position:absolute;top:calc(100% + .75rem);right:0;z-index:30;display:flex;width:min(22rem,calc(100vw - 2rem));align-items:center;gap:.5rem;padding:.6rem;border:1px solid var(--color-border,#e9e4da);border-radius:.75rem;background:var(--color-background,#fff);box-shadow:0 16px 42px rgb(23 33 43 / 13%)}
+.header-section__search-input{width:100%;min-width:0;min-height:2.6rem;padding:.55rem .75rem;border:0;border-radius:.45rem;background:var(--input-background,#f8f7f4);color:var(--color-text,#17212b);font:inherit;font-size:.875rem}
+.header-section__search-submit{display:grid;width:2.6rem;height:2.6rem;flex:0 0 2.6rem;place-items:center;border:0;border-radius:.5rem;background:var(--button-background,#17212b);color:var(--button-text,#fff);cursor:pointer}
+.header-section__cart-count{display:inline-grid;min-width:1.15rem;height:1.15rem;place-items:center;border-radius:50%;background:var(--color-accent,#b99a62);color:#fff;font-size:.65rem;line-height:1}
+.header-section__brand:focus-visible,.header-section__link:focus-visible,.header-section__icon-button:focus-visible,.header-section__search-submit:focus-visible{outline:2px solid var(--color-accent,#9a7843);outline-offset:3px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+@media(max-width:900px){.header-section{grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;padding-block:.75rem .15rem}.header-section__brand{grid-column:1;grid-row:1}.header-section__actions{grid-column:2;grid-row:1}.header-section .primary-navigation{grid-column:1/-1;grid-row:2;width:100%;overflow-x:auto;scrollbar-width:none}.header-section .primary-navigation::-webkit-scrollbar{display:none}.header-section__menu{width:max-content;min-width:100%;justify-content:center;gap:clamp(1.25rem,5vw,2.5rem)}.header-section__submenu-list{top:100%;left:auto;right:0}.header-section__link{min-height:2.8rem;font-size:.72rem}.header-section__link:after{bottom:.35rem}}
+@media(max-width:480px){.header-section{padding-top:.65rem}.header-section__wordmark{font-size:1.08rem;letter-spacing:.055em}.header-section__logo{max-width:145px;max-height:3rem}.header-section__actions{gap:.1rem}.header-section__icon-button{min-width:2.5rem;min-height:2.5rem;padding:.45rem}.header-section__action-label{display:none}.header-section__menu{justify-content:flex-start;gap:1.6rem}.header-section__submenu-list{position:fixed;top:auto;right:1rem;left:1rem;min-width:0}.header-section__link{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.header-section__link,.header-section__link:after,.header-section__icon-button{transition:none}}
 {% endstyle %}
 
 {% schema %}
@@ -260,12 +103,9 @@
   "name": "Header",
   "tag": "section",
   "settings": [
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "Select navigation menu",
-      "default": "main-menu"
-    }
+    {"type":"link_list","id":"menu","label":"Navigation menu","default":"main-menu"},
+    {"type":"checkbox","id":"show_search","label":"Show search","default":true},
+    {"type":"checkbox","id":"show_cart","label":"Show cart","default":true}
   ]
 }
 {% endschema %}

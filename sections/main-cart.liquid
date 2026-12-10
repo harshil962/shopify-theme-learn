@@ -1,4 +1,4 @@
-<div class="page-width main-cart">
+<div class="page-width main-cart{% if settings.cart_compact_layout %} main-cart--compact{% endif %}">
   <h1 class="main-cart__heading">Your Cart</h1>
 
   {% if cart.item_count > 0 %}

@@ -1,42 +1,163 @@
-<div class="page-width">
-  {% if page != blank %}
-    <div class="page-details">
-      <h1>{{ page.title | escape }}</h1>
-      <p>Page handle: {{ page.handle }}</p>
+{%- liquid
+  assign featured_collection = section.settings.collection
+  assign collection_image = featured_collection.image
+-%}
+
+{% if featured_collection != blank %}
+  <section class="collection-spotlight">
+    <div class="collection-spotlight__inner page-width">
+      <div class="collection-spotlight__media">
+        {% if collection_image != blank %}
+          {{
+            collection_image
+            | image_url: width: 1200
+            | image_tag:
+              widths: '480, 720, 960, 1200',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              class: 'collection-spotlight__image',
+              loading: 'lazy'
+          }}
+        {% else %}
+          {{ 'collection-1' | placeholder_svg_tag: 'collection-spotlight__image collection-spotlight__placeholder' }}
+        {% endif %}
+      </div>
+
+      <div class="collection-spotlight__content">
+        {% if section.settings.eyebrow != blank %}
+          <p class="collection-spotlight__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        <h2 class="collection-spotlight__heading">
+          {{ section.settings.heading | default: featured_collection.title | escape }}
+        </h2>
+        {% if featured_collection.description != blank %}
+          <div class="collection-spotlight__description">{{ featured_collection.description }}</div>
+        {% endif %}
+        <a class="collection-spotlight__link" href="{{ featured_collection.url }}">
+          Explore {{ featured_collection.title | escape }}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
-  {% endif %}
+  </section>
+{% endif %}
 
-  {% assign collection = collections['summer-collection'] %}
-  <div class="collection-details">
-    <h2>{{ collection.title }}</h2>
-    {% comment %}
-      Task 42: Show a collection metafield
-      Create a collection metafield for a banner heading and show it on the collection page.
-    {% endcomment %}
-    {% if collection.metafields.custom.banner_heading != blank %}
-      <h3>{{ collection.metafields.custom.banner_heading.value | escape }}</h3>
-    {% endif %}
-    <p>{{ collection.description }}</p>
+{% style %}
+  .collection-spotlight {
+    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+    background: #f5f2ec;
+  }
 
-    {% if collection.image != blank %}
-      <img
-        src="{{ collection.image | image_url: width: 800 }}"
-        alt="{{ collection.image.alt | default: collection.title | escape }}"
-        width="100"
-        height="100"
-        loading="lazy"
-      >
-    {% endif %}
-  </div>
-</div>
+  .collection-spotlight__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .collection-spotlight__media {
+    min-height: 25rem;
+    overflow: hidden;
+    background: #e6e0d6;
+  }
+
+  .collection-spotlight__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 25rem;
+    object-fit: cover;
+    transition: transform 500ms ease;
+  }
+
+  .collection-spotlight__media:hover .collection-spotlight__image { transform: scale(1.025); }
+
+  .collection-spotlight__placeholder { background: #e6e0d6; }
+
+  .collection-spotlight__content { max-width: 34rem; }
+
+  .collection-spotlight__eyebrow {
+    margin: 0 0 1rem;
+    color: #96764b;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+
+  .collection-spotlight__heading {
+    margin: 0;
+    color: #1d252b;
+    font-family: var(--heading-font, inherit);
+    font-size: clamp(2rem, 4vw, 3.65rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .collection-spotlight__description {
+    margin-top: 1.25rem;
+    color: #626a6e;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .collection-spotlight__description p { margin: 0 0 0.8rem; }
+
+  .collection-spotlight__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #9b7c50;
+    color: #1d252b;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .collection-spotlight__link span { transition: transform 180ms ease; }
+  .collection-spotlight__link:hover span { transform: translateX(4px); }
+
+  @media screen and (max-width: 749px) {
+    .collection-spotlight__inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .collection-spotlight__media,
+    .collection-spotlight__image { min-height: 19rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collection-spotlight__image,
+    .collection-spotlight__link span { transition: none; }
+  }
+{% endstyle %}
 
 {% schema %}
 {
-  "name": "collection-details",
-  "settings": [],
+  "name": "Collection spotlight",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "CURATED FOR YOU"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A collection worth exploring"
+    }
+  ],
   "presets": [
     {
-      "name": "collection-details"
+      "name": "Collection spotlight"
     }
   ]
 }

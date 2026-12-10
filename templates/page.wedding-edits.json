@@ -1,0 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "wedding_edits_Adgkdt": {
+      "type": "wedding-edits",
+      "blocks": {
+        "edit_76XJaj": {
+          "type": "edit",
+          "settings": {
+            "title": "Ceremonial Dressing",
+            "campaign_key": "ceremonial",
+            "short_note": "For the moments that call for something exceptional",
+            "description": "<p>Traditional occasionwear, thoughtfully considered for modern celebrations.</p>",
+            "collection": "",
+            "button_label": "Explore the edit"
+          }
+        },
+        "edit_6kXfre": {
+          "type": "edit",
+          "settings": {
+            "title": "Sartorial Classics",
+            "campaign_key": "sartorial",
+            "short_note": "For the moments that call for something exceptional",
+            "description": "<p>Traditional occasionwear, thoughtfully considered for modern celebrations.</p>",
+            "collection": "",
+            "button_label": "Explore the edit"
+          }
+        },
+        "edit_QxcyT6": {
+          "type": "edit",
+          "settings": {
+            "title": "Dark Dressing",
+            "campaign_key": "dark",
+            "short_note": "For the moments that call for something exceptional",
+            "description": "<p>Traditional occasionwear, thoughtfully considered for modern celebrations.</p>",
+            "collection": "",
+            "button_label": "Explore the edit"
+          }
+        },
+        "edit_XAzEyB": {
+          "type": "edit",
+          "settings": {
+            "title": "The Black Tie Look",
+            "campaign_key": "black-tie",
+            "short_note": "For the moments that call for something exceptional",
+            "description": "<p>Traditional occasionwear, thoughtfully considered for modern celebrations.</p>",
+            "collection": "",
+            "button_label": "Explore the edit"
+          }
+        }
+      },
+      "block_order": [
+        "edit_76XJaj",
+        "edit_6kXfre",
+        "edit_QxcyT6",
+        "edit_XAzEyB"
+      ],
+      "name": "Wedding edits",
+      "settings": {
+        "eyebrow": "THE WEDDING EDITS",
+        "heading": "Wedding Looks",
+        "intro": "<p>Four considered edits for every celebration on your calendar.</p>",
+        "footer_note": "Complimentary styling assistance available for your occasion.",
+        "background_color": "#F6F2EA",
+        "text_color": "#26231F",
+        "accent_color": "#A88B5B"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "wedding_edits_Adgkdt"
+  ]
+}

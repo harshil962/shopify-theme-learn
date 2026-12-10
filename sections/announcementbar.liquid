@@ -1,53 +1,124 @@
 <div class="announcement-bar">
-  <p class="announcement-bar__message">Hello announcement</p>
+  <div class="announcement-bar__inner">
+    <span class="announcement-bar__mark" aria-hidden="true"></span>
+    <p class="announcement-bar__message">{{ section.settings.message | escape }}</p>
+    {% if section.settings.link != blank and section.settings.link_label != blank %}
+      <a class="announcement-bar__link" href="{{ section.settings.link }}">
+        {{ section.settings.link_label | escape }}
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"></path></svg>
+      </a>
+    {% endif %}
+    {% if section.settings.sale_start_date != blank and section.settings.sale_start_time != blank %}
+      <span
+        class="announcement-bar__countdown"
+        data-sale-countdown
+        data-sale-date="{{ section.settings.sale_start_date | escape }}"
+        data-sale-time="{{ section.settings.sale_start_time | escape }}"
+        data-countdown-label="{{ section.settings.countdown_label | escape }}"
+        data-sale-live-message="{{ section.settings.sale_live_message | escape }}"
+        aria-live="polite"
+      >
+        <span class="announcement-bar__countdown-label">{{ section.settings.countdown_label | escape }}</span>
+        <time class="announcement-bar__countdown-time">Calculating…</time>
+        <span class="announcement-bar__countdown-zone">IST</span>
+      </span>
+    {% endif %}
+  </div>
 </div>
-
 {% style %}
-  .announcement-bar {
-    position: relative;
-    display: grid;
-    min-height: 2.75rem;
-    place-items: center;
-    padding: 0.65rem 1rem;
-    overflow: hidden;
-    background: linear-gradient(110deg, #172554, #1e3a8a);
-    color: #fff;
-    text-align: center;
-  }
-
-  .announcement-bar::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #60a5fa, #bfdbfe, #60a5fa);
-    content: '';
-  }
-
-  .announcement-bar__message {
-    max-width: 100%;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    line-height: 1.4;
-  }
-
-  @media screen and (max-width: 749px) {
-    .announcement-bar {
-      min-height: 2.5rem;
-      padding-inline: 1rem;
-    }
-
-    .announcement-bar__message {
-      font-size: 0.75rem;
-    }
-  }
+.announcement-bar{width:100%;background:var(--color-announcement-background,#17212b);color:var(--color-announcement-text,#f7f1e6)}
+.announcement-bar__inner{display:flex;min-height:2.45rem;align-items:center;justify-content:center;gap:.65rem;padding:.45rem 1rem;text-align:center;flex-wrap:wrap}
+.announcement-bar__countdown{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding-left:.65rem;border-left:1px solid rgba(255,255,255,.28);font-variant-numeric:tabular-nums;white-space:nowrap}
+.announcement-bar__countdown-label{color:var(--color-accent,#d2b783);font-size:.62rem;font-weight:800;letter-spacing:.08em}
+.announcement-bar__countdown-time{font-size:.68rem;font-weight:700;letter-spacing:.04em}
+.announcement-bar__countdown-zone{font-size:.58rem;font-weight:700;letter-spacing:.1em;color:var(--color-accent,#d2b783)}
+.announcement-bar__mark{width:.32rem;height:.32rem;flex:0 0 .32rem;border-radius:50%;background:var(--color-accent,#b99a62)}
+.announcement-bar__message{margin:0;font-size:.68rem;font-weight:500;letter-spacing:.12em;line-height:1.45;text-transform:uppercase}
+.announcement-bar__link{display:inline-flex;align-items:center;gap:.35rem;color:var(--color-announcement-text,#f7f1e6);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-decoration:underline;text-decoration-color:var(--color-accent,#b99a62);text-underline-offset:.22rem;text-transform:uppercase;white-space:nowrap;transition:color 160ms ease}
+.announcement-bar__link:hover{color:var(--color-accent,#d2b783)}
+.announcement-bar__link svg{width:.85rem;height:.85rem;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.4;transition:transform 160ms ease}
+.announcement-bar__link:hover svg{transform:translateX(3px)}
+@media(max-width:600px){.announcement-bar__inner{min-height:2.35rem;gap:.45rem;padding-inline:.65rem}.announcement-bar__message{font-size:.58rem;letter-spacing:.07em}.announcement-bar__link{font-size:.58rem;letter-spacing:.06em}.announcement-bar__link svg{width:.72rem;height:.72rem}.announcement-bar__countdown{padding-left:.45rem;gap:.25rem}.announcement-bar__countdown-label{font-size:.55rem}.announcement-bar__countdown-time{font-size:.6rem}.announcement-bar__countdown-zone{font-size:.52rem}}
+@media(prefers-reduced-motion:reduce){.announcement-bar__link,.announcement-bar__link svg{transition:none}}
 {% endstyle %}
+
+<script>
+  (() => {
+    const initializeSaleCountdowns = (root = document) => {
+      root.querySelectorAll('[data-sale-countdown]').forEach((countdown) => {
+        if (countdown.dataset.countdownReady === 'true') return;
+        countdown.dataset.countdownReady = 'true';
+
+        const output = countdown.querySelector('.announcement-bar__countdown-time');
+        const label = countdown.querySelector('.announcement-bar__countdown-label');
+        const dateValue = countdown.dataset.saleDate;
+        const timeValue = countdown.dataset.saleTime;
+        const dateParts = dateValue.split('-').map(Number);
+        const timeParts = timeValue.split(':').map(Number);
+
+        if (
+          dateParts.length !== 3 || timeParts.length !== 2 ||
+          dateParts.some(Number.isNaN) || timeParts.some(Number.isNaN)
+        ) {
+          output.textContent = 'Set a valid sale date and time';
+          return;
+        }
+
+        const [year, month, day] = dateParts;
+        const [hour, minute] = timeParts;
+        const validDate = new Date(Date.UTC(year, month - 1, day));
+        if (
+          validDate.getUTCFullYear() !== year ||
+          validDate.getUTCMonth() !== month - 1 ||
+          validDate.getUTCDate() !== day ||
+          hour < 0 || hour > 23 || minute < 0 || minute > 59
+        ) {
+          output.textContent = 'Set a valid sale date and time';
+          return;
+        }
+
+        // Convert the configured India wall-clock time to an absolute timestamp.
+        const saleStart = Date.UTC(year, month - 1, day, hour, minute) - (5 * 60 + 30) * 60 * 1000;
+        let timerId;
+        const update = () => {
+          const remaining = saleStart - Date.now();
+          if (remaining <= 0) {
+            label.textContent = '';
+            output.textContent = countdown.dataset.saleLiveMessage || 'SALE IS LIVE NOW!';
+            countdown.querySelector('.announcement-bar__countdown-zone')?.remove();
+            window.clearInterval(timerId);
+            return;
+          }
+
+          const totalSeconds = Math.floor(remaining / 1000);
+          const days = Math.floor(totalSeconds / 86400);
+          const hours = Math.floor((totalSeconds % 86400) / 3600);
+          const minutes = Math.floor((totalSeconds % 3600) / 60);
+          const seconds = totalSeconds % 60;
+          output.textContent = `${days}D : ${String(hours).padStart(2, '0')}H : ${String(minutes).padStart(2, '0')}M : ${String(seconds).padStart(2, '0')}S`;
+        };
+
+        update();
+        timerId = window.setInterval(update, 1000);
+      });
+    };
+
+    initializeSaleCountdowns();
+    document.addEventListener('shopify:section:load', (event) => initializeSaleCountdowns(event.target));
+  })();
+</script>
 
 {% schema %}
 {
-  "name": "Announcement bar",
-  "settings": []
+  "name":"Announcement bar",
+  "settings":[
+    {"type":"text","id":"message","label":"Announcement message","default":"Discover the latest styles at Metro Shoes"},
+    {"type":"url","id":"link","label":"Optional announcement link"},
+    {"type":"text","id":"link_label","label":"Link label","default":"Shop now"},
+    {"type":"text","id":"sale_start_date","label":"Sale start date (YYYY-MM-DD)","info":"Enter the sale start date using year-month-day format. Leave blank to hide the countdown."},
+    {"type":"text","id":"sale_start_time","label":"Sale start time (24-hour IST, HH:MM)","info":"Example: 18:30 for 6:30 PM India time."},
+    {"type":"text","id":"countdown_label","label":"Countdown label","default":"SALE STARTS IN"},
+    {"type":"text","id":"sale_live_message","label":"Message after sale starts","default":"SALE IS LIVE NOW!"}
+  ]
 }
 {% endschema %}

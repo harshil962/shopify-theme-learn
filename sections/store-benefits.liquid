@@ -1,0 +1,87 @@
+<section class="store-benefits" aria-label="Store highlights">
+  <div class="store-benefits__inner page-width">
+    <div class="store-benefits__item">
+      <span class="store-benefits__number">01</span>
+      <div>
+        <h2>Curated collections</h2>
+        <p>Explore styles selected to make browsing easier.</p>
+      </div>
+    </div>
+    <div class="store-benefits__item">
+      <span class="store-benefits__number">02</span>
+      <div>
+        <h2>Everyday inspiration</h2>
+        <p>Find fresh ideas for your personal style.</p>
+      </div>
+    </div>
+    <div class="store-benefits__item">
+      <span class="store-benefits__number">03</span>
+      <div>
+        <h2>Metro Shoes</h2>
+        <p>A simpler way to discover your next favourite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% style %}
+  .store-benefits {
+    border-bottom: 1px solid #e9e4da;
+    background: #fff;
+  }
+
+  .store-benefits__inner {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: 1.65rem;
+  }
+
+  .store-benefits__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.5rem clamp(0.75rem, 2.5vw, 2rem);
+  }
+
+  .store-benefits__item + .store-benefits__item { border-left: 1px solid #e9e4da; }
+
+  .store-benefits__number {
+    color: #a8895e;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .store-benefits__item h2 {
+    margin: 0;
+    color: #202a30;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .store-benefits__item p {
+    margin: 0.35rem 0 0;
+    color: #747b7e;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  @media screen and (max-width: 749px) {
+    .store-benefits__inner { grid-template-columns: minmax(0, 1fr); padding-block: 0.6rem; }
+    .store-benefits__item { padding: 1rem 0; }
+    .store-benefits__item + .store-benefits__item { border-top: 1px solid #e9e4da; border-left: 0; }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Store highlights",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Store highlights"
+    }
+  ]
+}
+{% endschema %}

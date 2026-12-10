@@ -2,8 +2,15 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "Settings": {}
+      "settings": {
+        "show_vendor": true,
+        "show_product_details": true
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {}
     }
   },
-  "order": ["main"]
+  "order": ["main", "recommendations"]
 }

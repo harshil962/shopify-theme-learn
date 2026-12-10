@@ -1,16 +1,88 @@
 {% style %}
-  {{ settings.body_font | font_face: font_display:"swap" }}
-  {{ settings.heading_font | font_face: font_display:"swap" }}
-    :root {
-      --page-width: {{ settings.page_width | divided_by: 16.0 }}rem;
-      --page-padding-mobile: {{ settings.page_padding_mobile }}px;
-      --page-padding-desktop: {{ settings.page_padding_desktop }}px;
-      --body-font:{{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
-      --body-font-style:{{ settings.body_font.style  }};
-      --body-font-weight:{{settings.body_font.weight}};
-      --heading-font:{{ settings.heading_font.family  }}, {{ settings.heading_font.fallback_families }};
-      --heading-font-style:{{ settings.heading_font.style  }};
-      --heading-font-weight:{{settings.heading_font.weight}};
-      --font-size-base:1rem;
-    }
+  {{ settings.body_font | font_face: font_display: "swap" }}
+  {{ settings.heading_font | font_face: font_display: "swap" }}
+
+  :root {
+    --page-width: {{ settings.page_width | divided_by: 16.0 }}rem;
+    --page-padding-mobile: {{ settings.page_padding_mobile }}px;
+    --page-padding-desktop: {{ settings.page_padding_desktop }}px;
+    --section-spacing-desktop: {{ settings.section_spacing_desktop }}px;
+    --section-spacing-mobile: {{ settings.section_spacing_mobile }}px;
+
+    --body-font: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
+    --body-font-style: {{ settings.body_font.style }};
+    --body-font-weight: {{ settings.body_font.weight }};
+    --heading-font: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+    --heading-font-style: {{ settings.heading_font.style }};
+    --heading-font-weight: {{ settings.heading_font.weight }};
+    --font-size-base: {{ settings.font_size_base }}px;
+    --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --heading-text-transform: {{ settings.heading_case }};
+
+    --color-background: {{ settings.color_background }};
+    --color-text: {{ settings.color_text }};
+    --color-heading: {{ settings.color_heading }};
+    --color-primary: {{ settings.color_primary }};
+    --color-accent: {{ settings.color_accent }};
+    --color-border: {{ settings.color_border }};
+    --color-surface: {{ settings.color_surface }};
+    --color-announcement-background: {{ settings.color_announcement_background }};
+    --color-announcement-text: {{ settings.color_announcement_text }};
+    --color-footer-background: {{ settings.color_footer_background }};
+    --color-footer-text: {{ settings.color_footer_text }};
+
+    --button-radius: {{ settings.button_radius }}px;
+    --button-border-width: {{ settings.button_border_width }}px;
+    --button-background: {% if settings.button_style == 'outline' %}transparent{% else %}{{ settings.button_background }}{% endif %};
+    --button-text: {% if settings.button_style == 'outline' %}{{ settings.button_background }}{% else %}{{ settings.button_text }}{% endif %};
+    --button-border: {{ settings.button_border }};
+    --button-text-transform: {% if settings.button_uppercase %}uppercase{% else %}none{% endif %};
+    --button-style: {{ settings.button_style }};
+
+    --product-card-radius: {{ settings.product_card_radius }}px;
+    --product-card-style: {{ settings.product_card_style }};
+    --product-card-border-width: {% if settings.product_card_style == 'border' %}1px{% else %}0{% endif %};
+    --product-card-padding: {% if settings.product_card_style == 'standard' %}0{% else %}1rem{% endif %};
+    --product-card-shadow: {% if settings.product_card_shadow %}0 6px 24px rgb(23 33 43 / 9%){% else %}none{% endif %};
+    --product-text-align: {{ settings.product_text_alignment }};
+    --product-image-ratio: {% case settings.product_image_ratio %}{% when 'square' %}1 / 1{% when 'portrait' %}3 / 4{% when 'landscape' %}4 / 3{% else %}auto{% endcase %};
+
+    --collection-card-radius: {{ settings.collection_card_radius }}px;
+    --collection-card-style: {{ settings.collection_card_style }};
+    --collection-card-border-width: {% if settings.collection_card_style == 'border' %}1px{% else %}0{% endif %};
+    --collection-card-padding: {% if settings.collection_card_style == 'standard' %}0{% else %}1rem{% endif %};
+    --collection-text-align: {{ settings.collection_text_alignment }};
+    --collection-image-ratio: {% case settings.collection_image_ratio %}{% when 'square' %}1 / 1{% when 'portrait' %}3 / 4{% when 'landscape' %}4 / 3{% else %}auto{% endcase %};
+
+    --blog-card-style: {{ settings.blog_card_style }};
+    --blog-card-border-width: {% if settings.blog_card_style == 'border' %}1px{% else %}0{% endif %};
+    --blog-card-padding: {% if settings.blog_card_style == 'standard' %}0{% else %}1rem{% endif %};
+    --blog-card-radius: {{ settings.blog_card_radius }}px;
+    --blog-text-align: {{ settings.blog_text_alignment }};
+    --blog-image-ratio: {% case settings.blog_image_ratio %}{% when 'square' %}1 / 1{% when 'portrait' %}3 / 4{% when 'landscape' %}4 / 3{% else %}auto{% endcase %};
+
+    --badge-sale-background: {{ settings.badge_sale_background }};
+    --badge-sale-text: {{ settings.badge_sale_text }};
+    --badge-stock-background: {{ settings.badge_stock_background }};
+    --badge-stock-text: {{ settings.badge_stock_text }};
+    --badge-soldout-background: {{ settings.badge_soldout_background }};
+    --badge-soldout-text: {{ settings.badge_soldout_text }};
+    --badge-radius: {{ settings.badge_radius }}px;
+
+    --input-radius: {{ settings.input_radius }}px;
+    --input-border-width: {{ settings.input_border_width }}px;
+    --input-background: {{ settings.input_background }};
+    --input-text: {{ settings.input_text }};
+    --input-border: {{ settings.input_border }};
+
+    --variant-radius: {{ settings.variant_radius }}px;
+    --variant-background: {{ settings.variant_background }};
+    --variant-text: {{ settings.variant_text }};
+    --variant-border: {{ settings.variant_border }};
+    --logo-width: {{ settings.logo_width }}px;
+    --section-spacing-desktop: {{ settings.section_spacing_desktop }}px;
+    --section-spacing-mobile: {{ settings.section_spacing_mobile }}px;
+    --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --hover-transform: {% if settings.enable_hover_animations %}translateY(-2px){% else %}none{% endif %};
+  }
 {% endstyle %}

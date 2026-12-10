@@ -7,6 +7,26 @@
       </div>
     {% endif %}
 
+    {% if section.settings.menu != blank and section.settings.menu.links != blank %}
+      <nav class="footer-navigation" aria-label="Footer navigation">
+        <h3 class="footer-navigation__heading">{{ section.settings.menu_heading | escape }}</h3>
+        <ul class="footer-navigation__list" role="list">
+          {% for link in section.settings.menu.links %}
+            <li>
+              <a href="{{ link.url }}">{{ link.title | escape }}</a>
+              {% if link.links != blank %}
+                <ul role="list">
+                  {% for child_link in link.links %}
+                    <li><a href="{{ child_link.url }}">{{ child_link.title | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
     <div class="footer-contact">
       <h3>{{ shop.name | escape }}</h3>
       <p>
@@ -15,7 +35,47 @@
           {{ shop.email | escape }}
         </a>
       </p>
+      {% if settings.social_instagram != blank or settings.social_facebook != blank or settings.social_youtube != blank or settings.social_tiktok != blank or settings.social_pinterest != blank %}
+        <nav class="footer-social" aria-label="Social media">
+          {% if settings.social_instagram != blank %}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>{% endif %}
+          {% if settings.social_facebook != blank %}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener noreferrer">Facebook</a>{% endif %}
+          {% if settings.social_youtube != blank %}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener noreferrer">YouTube</a>{% endif %}
+          {% if settings.social_tiktok != blank %}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer">TikTok</a>{% endif %}
+          {% if settings.social_pinterest != blank %}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener noreferrer">Pinterest</a>{% endif %}
+        </nav>
+      {% endif %}
     </div>
+
+    {% if localization.available_countries.size > 1 %}
+      <div class="footer-localization">
+        <h3 class="footer-localization__heading">Country / Region</h3>
+        {% form 'localization', id: 'FooterCountryForm', class: 'footer-localization__form' %}
+          <label class="visually-hidden" for="FooterCountrySelect">Select country or region</label>
+          <select
+            id="FooterCountrySelect"
+            name="country_code"
+            class="footer-localization__select"
+            aria-label="Country or region"
+            onchange="this.form.submit()"
+          >
+            {% for country in localization.available_countries %}
+              <option
+                value="{{ country.iso_code }}"
+                {% if country.iso_code == localization.country.iso_code %}selected{% endif %}
+              >
+                {{ country.name | escape }} ({{ country.currency.iso_code }})
+              </option>
+            {% endfor %}
+          </select>
+          <noscript>
+            <button type="submit" class="footer-localization__button">Update country</button>
+          </noscript>
+        {% endform %}
+        <p class="footer-localization__current">
+          Prices are shown in {{ localization.country.currency.iso_code }}.
+        </p>
+      </div>
+    {% endif %}
   </div>
 </div>
 
@@ -24,8 +84,8 @@
     position: relative;
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
     overflow: hidden;
-    background: #0f172a;
-    color: #e2e8f0;
+    background: var(--color-footer-background, #0f172a);
+    color: var(--color-footer-text, #e2e8f0);
   }
 
   .footer-section::before {
@@ -34,7 +94,7 @@
     right: 0;
     left: 0;
     height: 3px;
-    background: linear-gradient(90deg, #1d4ed8, #60a5fa, #bfdbfe);
+    background: linear-gradient(90deg, #8f7044, #c9ad7b, #ead9b7);
     content: '';
   }
 
@@ -46,7 +106,8 @@
   }
 
   .footer-section .page-details h1,
-  .footer-contact h3 {
+  .footer-contact h3,
+  .footer-localization__heading {
     color: #fff;
     font-family: var(--heading-font);
     font-size: clamp(1.25rem, 2.5vw, 1.75rem);
@@ -60,12 +121,22 @@
     font-size: 0.875rem;
   }
 
+  .footer-navigation { display: grid; gap: .75rem; }
+  .footer-navigation__heading { margin: 0; color: #fff; font-size: 1.125rem; }
+  .footer-navigation__list,
+  .footer-navigation__list ul { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+  .footer-navigation__list ul { margin: .45rem 0 0 .75rem; padding-left: .7rem; border-left: 1px solid rgb(226 232 240 / 22%); }
+  .footer-navigation a { color: var(--color-footer-text, #e2e8f0); font-size: .875rem; text-decoration: none; }
+  .footer-navigation a:hover { color: #e7cf9f; text-decoration: underline; text-underline-offset: .2em; }
+  .footer-navigation a:focus-visible { outline: 2px solid #d2b783; outline-offset: 3px; }
   .footer-contact {
     display: grid;
     gap: 0.75rem;
   }
 
-  .footer-contact h3 {
+  .footer-contact h3,
+  .footer-localization__heading {
+    margin: 0;
     font-size: 1.125rem;
   }
 
@@ -85,14 +156,66 @@
     transition: color 160ms ease;
   }
 
+  .footer-social { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+  .footer-social a { color: var(--color-footer-text, #e2e8f0); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.2em; }
+
   .footer-contact a:hover {
     color: #fff;
+  }
+
+  .footer-localization {
+    display: grid;
+    gap: 0.7rem;
+    min-width: min(100%, 220px);
+  }
+
+  .footer-localization__select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 2.5rem 0.7rem 0.9rem;
+    border: 1px solid rgb(226 232 240 / 28%);
+    border-radius: 6px;
+    background: #172338;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .footer-localization__select:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+  }
+
+  .footer-localization__select option {
+    background: #172338;
+    color: #fff;
+  }
+
+  .footer-localization__current {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.8rem;
+  }
+
+  .footer-localization__button {
+    margin-top: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgb(226 232 240 / 35%);
+    border-radius: 5px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
   }
 
   @media screen and (max-width: 749px) {
     .footer-section__inner {
       flex-direction: column;
       gap: 1.75rem;
+    }
+
+    .footer-localization {
+      width: 100%;
     }
   }
 
@@ -106,7 +229,10 @@
 {% schema %}
 {
   "name": "footer",
-  "settings": [],
+  "settings": [
+    { "type": "text", "id": "menu_heading", "label": "Menu heading", "default": "Quick links" },
+    { "type": "link_list", "id": "menu", "label": "Footer menu" }
+  ],
   "presets": [
     {
       "name": "footer"
